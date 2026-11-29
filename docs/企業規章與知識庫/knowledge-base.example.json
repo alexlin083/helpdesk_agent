@@ -1,23 +1,38 @@
 {
   "version": 1,
-  "description": "課堂模擬知識庫；後端讀 backend/src/services/knowledge/knowledge-base.json，docs/企業規章與知識庫/knowledge-base.example.json 是組員撰寫與審核用的範例，兩份內容保持相同；每筆是一個可獨立回答的主題，內容取自 docs/企業規章與知識庫/企業規章範例.md，欄位定義見同資料夾的 README.md",
+  "description": "課堂模擬知識庫；範例與後端檔案需保持一致；資料來源為本資料夾六份獨立規章，覆蓋對照見 knowledge-base-coverage.md；欄位定義見 README.md",
   "entries": [
     {
       "id": "KB-HR-001",
       "policy_id": "POL-HR-01",
       "doc_name": "員工差勤管理規章",
-      "articles": ["第 5 條"],
+      "articles": [
+        "第 5 條"
+      ],
       "section_title": "特休天數怎麼計算",
-      "content": "課堂模擬規章。特別休假依年資給予，參考勞動基準法第 38 條：年資 6 個月以上未滿 1 年 3 日；1 年以上未滿 2 年 7 日；2 年以上未滿 3 年 10 日；3 年以上未滿 5 年每年 14 日；5 年以上未滿 10 年每年 15 日；10 年以上每 1 年加給 1 日，加至 30 日為止。個人實際額度以人力資源部在系統設定的年度額度為準，可以直接詢問自己的剩餘時數。",
+      "content": "課堂模擬規章。特別休假依年資給予，模擬參考《勞動基準法》第 38 條所列級距（法規內容待組員查證）：年資 6 個月以上未滿 1 年 3 日；1 年以上未滿 2 年 7 日；2 年以上未滿 3 年 10 日；3 年以上未滿 5 年每年 14 日；5 年以上未滿 10 年每年 15 日；10 年以上每 1 年加給 1 日，加至 30 日為止。個人實際額度以人力資源部在系統設定的年度額度為準，可以直接詢問自己的剩餘時數。",
       "summary": "特休依年資給予 3～30 日，個人實際額度以人資設定為準。",
       "department_id": "dept-hr-1",
-      "request_types": ["leave"],
-      "keywords": ["特休", "年假", "特別休假", "年資", "幾天"],
+      "request_types": [
+        "leave"
+      ],
+      "keywords": [
+        "特休",
+        "年假",
+        "特別休假",
+        "年資",
+        "幾天"
+      ],
       "enforcement": "INFO",
-      "related_fields": ["leave_type"],
-      "sample_questions": ["我到職一年半，特休有幾天？", "特休是怎麼算的？"],
+      "related_fields": [
+        "leave_type"
+      ],
+      "sample_questions": [
+        "我到職一年半，特休有幾天？",
+        "特休是怎麼算的？"
+      ],
       "version": "1.0",
-      "updated_at": "2026-11-07",
+      "updated_at": "2026-11-28",
       "source_url": null,
       "data_status": "SIMULATED"
     },
@@ -25,18 +40,34 @@
       "id": "KB-HR-002",
       "policy_id": "POL-HR-01",
       "doc_name": "員工差勤管理規章",
-      "articles": ["第 7 條", "第 8 條", "第 9 條", "第 10 條"],
-      "section_title": "請假的期間、時數與代理人規定",
-      "content": "課堂模擬規章。請假時數以分鐘計算，由系統依上班時段（週一至週五 09:00～12:00、13:00～18:00）自動計算。單次請假最長 14 日，不得跨年度，目前開放 2026、2027 年度。請假須指定同部門、在職、非本人，且在請假期間本身沒有請假的同事擔任代理人。該假別剩餘時數不足，或同一段時間已有請假單時，不能送出。",
-      "summary": "請假以分鐘計、單次最長 14 日且不跨年，代理人須為同部門有空的同事。",
+      "articles": [
+        "第 3 條",
+        "第 7 條"
+      ],
+      "section_title": "工作時段與請假時數怎麼計算",
+      "content": "課堂模擬規章。上班日為週一至週五，工作時段為 09:00～12:00、13:00～18:00，午休不計入請假時數；請假時數以分鐘為單位，由系統依上班時段計算。",
+      "summary": "請假以分鐘計算，只計入週一至週五的工作時段，午休不計。",
       "department_id": "dept-hr-1",
-      "request_types": ["leave"],
-      "keywords": ["代理人", "請假時數", "跨年", "最多幾天", "剩餘時數不足"],
+      "request_types": [
+        "leave"
+      ],
+      "keywords": [
+        "上班時間",
+        "請假時數",
+        "午休",
+        "分鐘計算"
+      ],
       "enforcement": "SYSTEM",
-      "related_fields": ["start_at", "end_at", "agent"],
-      "sample_questions": ["代理人可以找別的部門的人嗎？", "可以一次請 3 個禮拜嗎？"],
+      "related_fields": [
+        "start_at",
+        "end_at"
+      ],
+      "sample_questions": [
+        "中午休息時間會算請假嗎？",
+        "請假時數是怎麼計算的？"
+      ],
       "version": "1.0",
-      "updated_at": "2026-11-07",
+      "updated_at": "2026-11-29",
       "source_url": null,
       "data_status": "SIMULATED"
     },
@@ -44,18 +75,35 @@
       "id": "KB-HR-003",
       "policy_id": "POL-HR-01",
       "doc_name": "員工差勤管理規章",
-      "articles": ["第 14 條"],
-      "section_title": "忘記打卡怎麼補登",
-      "content": "課堂模擬規章。因忘記打卡、打卡機故障、因公外出或其他原因未打卡時，應由本人提出打卡補登，填寫補登類別（上班或下班）、實際打卡時間與原因，由人力資源部簽核。不得代替他人申請或填寫不實時間。每人每月補登以 3 次為限（系統尚未檢查）。打卡機故障屬設備問題，另應向總務與硬體組報修。",
-      "summary": "未打卡由本人提出補登並由人資簽核，打卡機故障另向總務報修。",
+      "articles": [
+        "第 14 條",
+        "第 19 條"
+      ],
+      "section_title": "漏打卡如何補登並核實紀錄",
+      "content": "課堂模擬規章。忘記打卡、打卡機故障、因公外出或其他原因未打卡，由本人提出補登，填寫上班或下班類別、實際打卡時間與原因，再由人資簽核；應據實填寫，不得以補登取代請假或填寫不實紀錄。每人每月最多補登 3 次的規定尚未由系統檢查。",
+      "summary": "本人應據實申請打卡補登；每月 3 次上限尚未由系統檢查。",
       "department_id": "dept-hr-1",
-      "request_types": ["attendance", "repair"],
-      "keywords": ["忘記打卡", "補打卡", "補登", "打卡機"],
+      "request_types": [
+        "attendance"
+      ],
+      "keywords": [
+        "忘記打卡",
+        "補登打卡",
+        "打卡機故障",
+        "補登次數"
+      ],
       "enforcement": "SYSTEM",
-      "related_fields": ["punch_kind", "punch_at", "reason"],
-      "sample_questions": ["昨天忘記打下班卡怎麼辦？", "打卡機壞掉沒打到卡要找誰？"],
+      "related_fields": [
+        "punch_kind",
+        "punch_at",
+        "reason"
+      ],
+      "sample_questions": [
+        "忘記下班打卡要怎麼補？",
+        "補登每個月有次數限制嗎？"
+      ],
       "version": "1.0",
-      "updated_at": "2026-11-07",
+      "updated_at": "2026-11-29",
       "source_url": null,
       "data_status": "SIMULATED"
     },
@@ -63,18 +111,34 @@
       "id": "KB-HR-004",
       "policy_id": "POL-HR-01",
       "doc_name": "員工差勤管理規章",
-      "articles": ["第 11 條"],
-      "section_title": "請假要多早提出",
-      "content": "課堂模擬規章。事假、特休建議至少提早 1 個工作天提出（系統不檢查、不擋送出）；病假得於回到工作崗位後 3 個工作日內補提（系統尚未檢查；本條待組員確認）。",
-      "summary": "事假與特休建議至少提早 1 個工作天提出（不擋送出），病假可在回到工作崗位後 3 個工作日內補提",
+      "articles": [
+        "第 11 條"
+      ],
+      "section_title": "請假應提前多久提出或事後補提",
+      "content": "課堂模擬規章。事假與特休建議至少提早 1 個工作天提出；系統不檢查提出時間，也不會因此擋送出。病假得於回到工作崗位後 3 個工作日內補提，但系統尚未檢查補提期限。",
+      "summary": "事假特休建議提前 1 個工作天，病假可於返工後 3 個工作日內補提；系統不檢查期限。",
       "department_id": "dept-hr-1",
-      "request_types": ["leave"],
-      "keywords": ["提前申請", "多早申請", "提出時間", "事後補請", "補提"],
+      "request_types": [
+        "leave"
+      ],
+      "keywords": [
+        "提前請假",
+        "事假",
+        "特休",
+        "病假補提",
+        "補請"
+      ],
       "enforcement": "INFO",
-      "related_fields": ["leave_type", "start_at"],
-      "sample_questions": ["事假要提前多久申請？", "病假可以回來後再補請嗎？"],
+      "related_fields": [
+        "leave_type",
+        "start_at"
+      ],
+      "sample_questions": [
+        "事假要提前多久申請？",
+        "病假可以回來後再補請嗎？"
+      ],
       "version": "1.1",
-      "updated_at": "2026-11-16",
+      "updated_at": "2026-11-29",
       "source_url": null,
       "data_status": "SIMULATED"
     },
@@ -82,18 +146,37 @@
       "id": "KB-IT-001",
       "policy_id": "POL-IT-01",
       "doc_name": "資訊安全與遠端連線（VPN）規章",
-      "articles": ["第 2 條", "第 3 條", "第 4 條"],
-      "section_title": "VPN 申請條件與使用電腦規定",
-      "content": "課堂模擬規章。需要從公司外部連線內部系統時，提出 VPN 申請，填寫使用期間、連線對象、用途與使用電腦。起始日期不得早於申請當日，截止日期須晚於起始日期；單次期間最長 90 日（系統尚未檢查）。以公司配發電腦為原則，使用個人電腦須安裝防毒軟體並將作業系統更新至最新版本。由資訊管理一部審核。",
-      "summary": "VPN 申請需填期間、對象與用途，個人電腦須有防毒並更新系統。",
+      "articles": [
+        "第 2 條"
+      ],
+      "section_title": "申請 VPN 要提供哪些資料",
+      "content": "課堂模擬規章。因業務需要從外部連線內部系統時提出 VPN 申請，填寫使用期間、連線對象、用途及使用電腦；系統欄位會檢查必填資料。",
+      "summary": "VPN 申請要提供使用期間、連線對象、用途與使用電腦。",
       "department_id": "dept-it-1",
-      "request_types": ["vpn"],
-      "keywords": ["VPN", "遠端", "在家工作", "個人電腦", "連線"],
+      "request_types": [
+        "vpn"
+      ],
+      "keywords": [
+        "VPN申請",
+        "連線對象",
+        "使用期間",
+        "申請資料",
+        "使用電腦"
+      ],
       "enforcement": "SYSTEM",
-      "related_fields": ["start_date", "end_date", "device"],
-      "sample_questions": ["在家工作可以用自己的筆電連 VPN 嗎？", "VPN 最多可以申請多久？"],
+      "related_fields": [
+        "start_date",
+        "end_date",
+        "target",
+        "purpose",
+        "device"
+      ],
+      "sample_questions": [
+        "申請 VPN 要提供哪些資訊？",
+        "申請 VPN 要說明連線到哪裡嗎？"
+      ],
       "version": "1.0",
-      "updated_at": "2026-11-07",
+      "updated_at": "2026-11-29",
       "source_url": null,
       "data_status": "SIMULATED"
     },
@@ -101,18 +184,34 @@
       "id": "KB-IT-002",
       "policy_id": "POL-IT-01",
       "doc_name": "資訊安全與遠端連線（VPN）規章",
-      "articles": ["第 5 條", "第 6 條"],
-      "section_title": "忘記密碼或帳號被鎖定",
-      "content": "課堂模擬規章。忘記密碼或帳號鎖定時，以一般需求提出，說明帳號與發生狀況，由資訊管理一部協助重設。任何人（包含資訊人員與服務台 AI）都不會要求你提供密碼，請勿在需求單、對話或電子郵件中填寫密碼，也不得借用他人帳號。",
-      "summary": "忘記密碼以一般需求提出，不要在任何地方填寫密碼。",
+      "articles": [
+        "第 5 條",
+        "第 6 條",
+        "第 14 條"
+      ],
+      "section_title": "忘記密碼、帳號鎖定與驗證資訊",
+      "content": "課堂模擬規章。忘記密碼或帳號鎖定時，以一般需求提出，說明帳號與狀況，由資訊部協助重設。帳號只限本人使用；不得在需求單、對話、電子郵件或截圖提交密碼、一次性驗證碼、復原碼、私鑰或憑證。若不慎揭露，立即通報資訊部。",
+      "summary": "密碼問題走一般需求；帳號僅限本人使用，不要提交密碼或驗證資訊。",
       "department_id": "dept-it-1",
-      "request_types": ["general"],
-      "keywords": ["密碼", "忘記密碼", "帳號鎖定", "重設"],
+      "request_types": [
+        "general",
+        "vpn"
+      ],
+      "keywords": [
+        "忘記密碼",
+        "帳號鎖定",
+        "密碼重設",
+        "驗證碼",
+        "憑證"
+      ],
       "enforcement": "INFO",
       "related_fields": [],
-      "sample_questions": ["我電腦密碼忘了怎麼辦？", "要把密碼告訴你才能幫我重設嗎？"],
+      "sample_questions": [
+        "忘記密碼要怎麼辦？",
+        "可以把驗證碼傳給服務台嗎？"
+      ],
       "version": "1.0",
-      "updated_at": "2026-11-07",
+      "updated_at": "2026-11-29",
       "source_url": null,
       "data_status": "SIMULATED"
     },
@@ -120,18 +219,35 @@
       "id": "KB-GA-001",
       "policy_id": "POL-GA-01",
       "doc_name": "設備申請與報修管理規章",
-      "articles": ["第 3 條", "第 4 條", "第 5 條"],
-      "section_title": "設備申請的數量、交期與轉採購",
-      "content": "課堂模擬規章。設備申請單次數量為 1～50 件，需要日期不得早於申請當日。庫存品項於核准後 5 個工作日內送達，無庫存時由總務與硬體組另行通知。數量超過 50 件，或單價新臺幣 30,000 元以上的品項，應改提採購申請，由採購部處理（系統尚未檢查）。",
-      "summary": "設備申請 1～50 件、約 5 個工作日送達，大量或高單價改提採購申請。",
+      "articles": [
+        "第 5 條",
+        "第 12 條"
+      ],
+      "section_title": "大量或高單價設備應改提採購",
+      "content": "課堂模擬規章。設備申請數量超過 50 件，或單價新臺幣 30,000 元以上時，改提採購申請，由採購部處理；系統不會自動判斷單價或提醒轉採購。",
+      "summary": "超過 50 件或單價達 30,000 元的設備改走採購申請。",
       "department_id": "dept-ga-1",
-      "request_types": ["equipment", "purchase"],
-      "keywords": ["設備", "螢幕", "多久送到", "採購", "數量"],
-      "enforcement": "SYSTEM",
-      "related_fields": ["quantity", "needed_by"],
-      "sample_questions": ["申請螢幕大概多久會送到？", "部門要 60 台筆電要怎麼申請？"],
+      "request_types": [
+        "equipment",
+        "purchase"
+      ],
+      "keywords": [
+        "大量設備",
+        "高單價",
+        "採購申請",
+        "30000元"
+      ],
+      "enforcement": "PLANNED",
+      "related_fields": [
+        "item",
+        "quantity"
+      ],
+      "sample_questions": [
+        "要申請 60 台筆電走哪種需求？",
+        "單價 3 萬元以上要找誰？"
+      ],
       "version": "1.0",
-      "updated_at": "2026-11-07",
+      "updated_at": "2026-11-29",
       "source_url": null,
       "data_status": "SIMULATED"
     },
@@ -139,18 +255,3061 @@
       "id": "KB-GA-002",
       "policy_id": "POL-GA-01",
       "doc_name": "設備申請與報修管理規章",
-      "articles": ["第 7 條", "第 8 條"],
-      "section_title": "報修的急件判斷與安全處理",
-      "content": "課堂模擬規章。設備冒煙、異味或漏電，影響 5 人以上作業，或會議室設備 4 小時內有會議要使用時，列為急件。急件於 4 小時內回應，一般件於 2 個工作日內回應。設備冒煙、起火或電線裸露時，先遠離危險並通知現場人員，僅在安全可行時切斷電源，不得自行拆修，完成通報後再提出報修。",
-      "summary": "冒煙漏電或影響多人列為急件 4 小時回應，危險時先離開再報修。",
+      "articles": [
+        "第 7 條",
+        "第 8 條",
+        "第 16 條",
+        "第 17 條"
+      ],
+      "section_title": "報修急件判斷、安全處置與回應時間",
+      "content": "課堂模擬規章。設備冒煙、異味或漏電，影響 5 人以上作業，或會議室設備 4 小時內有會議要用，列為急件；急件目標 4 小時內回應，一般件 2 個工作日內回應，這是回應目標而非修復保證。冒煙、起火或裸線時先遠離並通知現場人員，只在安全可行時切電，不可自行拆修。",
+      "summary": "列出急件條件與回應目標；有冒煙、起火或裸線先遠離並通報。",
       "department_id": "dept-ga-1",
-      "request_types": ["repair"],
-      "keywords": ["報修", "急件", "冒煙", "漏電", "故障"],
+      "request_types": [
+        "repair"
+      ],
+      "keywords": [
+        "急件",
+        "冒煙",
+        "漏電",
+        "影響多人",
+        "會議設備",
+        "回應時間"
+      ],
       "enforcement": "INFO",
-      "related_fields": ["urgency"],
-      "sample_questions": ["電腦主機在冒煙怎麼辦？", "投影機壞了算急件嗎？"],
+      "related_fields": [
+        "urgency"
+      ],
+      "sample_questions": [
+        "設備冒煙怎麼處理？",
+        "影響多人或會議快開始，報修算急件嗎？"
+      ],
       "version": "1.0",
-      "updated_at": "2026-11-07",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-HR-005",
+      "policy_id": "POL-HR-01",
+      "doc_name": "員工差勤管理規章",
+      "articles": [
+        "第 1 條",
+        "第 2 條",
+        "第 23 條"
+      ],
+      "section_title": "差勤規章適用範圍與未列事項",
+      "content": "課堂模擬規章。差勤規章涵蓋出勤、請假與打卡補登，適用於模擬環境中的在職員工；未列明的假別、特殊出勤安排或紀錄更正方式，應向人力資源部確認，不可由本文件推定未記載的權利或義務。",
+      "summary": "規章涵蓋請假、出勤與補登；未列明事項請向人資確認。",
+      "department_id": "dept-hr-1",
+      "request_types": [
+        "leave",
+        "attendance"
+      ],
+      "keywords": [
+        "規章範圍",
+        "適用對象",
+        "其他假別",
+        "未列事項"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [],
+      "sample_questions": [
+        "這份差勤規章適用哪些事情？",
+        "規章沒有寫到的假別要問誰？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-HR-006",
+      "policy_id": "POL-HR-01",
+      "doc_name": "員工差勤管理規章",
+      "articles": [
+        "第 4 條"
+      ],
+      "section_title": "目前可以申請哪些假別",
+      "content": "課堂模擬規章。系統受理事假、病假及特休；其他假別不在本系統受理範圍，請洽人力資源部依適用程序辦理。",
+      "summary": "系統受理事假、病假及特休，其他假別請洽人資。",
+      "department_id": "dept-hr-1",
+      "request_types": [
+        "leave"
+      ],
+      "keywords": [
+        "假別",
+        "婚假",
+        "喪假",
+        "產假",
+        "請假種類"
+      ],
+      "enforcement": "SYSTEM",
+      "related_fields": [
+        "leave_type"
+      ],
+      "sample_questions": [
+        "系統可以申請婚假嗎？",
+        "目前可以申請哪些假？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-HR-007",
+      "policy_id": "POL-HR-01",
+      "doc_name": "員工差勤管理規章",
+      "articles": [
+        "第 6 條"
+      ],
+      "section_title": "事假與普通傷病假額度說明",
+      "content": "課堂模擬規章。本模擬規章列示事假全年合計 14 日、未住院普通傷病假全年合計 30 日；此處為模擬說明，法規條次及適用情形須查證，個人實際可用額度以人資系統資料為準。",
+      "summary": "模擬條文列示事假 14 日、普通傷病假 30 日；個人額度以系統資料為準。",
+      "department_id": "dept-hr-1",
+      "request_types": [
+        "leave"
+      ],
+      "keywords": [
+        "事假額度",
+        "病假額度",
+        "一年幾天",
+        "剩餘假期"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "leave_type"
+      ],
+      "sample_questions": [
+        "事假一年有幾天？",
+        "病假額度是多少？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-HR-008",
+      "policy_id": "POL-HR-01",
+      "doc_name": "員工差勤管理規章",
+      "articles": [
+        "第 8 條"
+      ],
+      "section_title": "單次請假天數與跨年度限制",
+      "content": "課堂模擬規章。單次請假期間最多 14 日，不得跨年度；需跨年度者分開申請。目前系統開放 2026、2027 年度。",
+      "summary": "單次請假最多 14 日且不得跨年度，目前開放 2026、2027 年。",
+      "department_id": "dept-hr-1",
+      "request_types": [
+        "leave"
+      ],
+      "keywords": [
+        "請假幾天",
+        "跨年請假",
+        "年度",
+        "14日"
+      ],
+      "enforcement": "SYSTEM",
+      "related_fields": [
+        "start_at",
+        "end_at"
+      ],
+      "sample_questions": [
+        "可以一次請三週嗎？",
+        "請假可以跨到明年嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-HR-009",
+      "policy_id": "POL-HR-01",
+      "doc_name": "員工差勤管理規章",
+      "articles": [
+        "第 9 條"
+      ],
+      "section_title": "請假代理人資格",
+      "content": "課堂模擬規章。代理人須為同部門、在職、非申請人本人，且整段請假期間沒有其他請假。",
+      "summary": "代理人須為同部門、在職且請假期間可配合的同事。",
+      "department_id": "dept-hr-1",
+      "request_types": [
+        "leave"
+      ],
+      "keywords": [
+        "代理人",
+        "代理資格",
+        "同部門",
+        "代理請假"
+      ],
+      "enforcement": "SYSTEM",
+      "related_fields": [
+        "agent",
+        "start_at",
+        "end_at"
+      ],
+      "sample_questions": [
+        "可以找別部門同事當代理人嗎？",
+        "自己可以當自己的代理人嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-HR-010",
+      "policy_id": "POL-HR-01",
+      "doc_name": "員工差勤管理規章",
+      "articles": [
+        "第 10 條"
+      ],
+      "section_title": "額度不足或時間重疊時能否送出",
+      "content": "課堂模擬規章。假別剩餘時數不足時需求單不能送出；同一時段已有請假單時也不能重複申請。",
+      "summary": "餘額不足或時段與既有請假單重疊時不能送出。",
+      "department_id": "dept-hr-1",
+      "request_types": [
+        "leave"
+      ],
+      "keywords": [
+        "餘額不足",
+        "重複請假",
+        "請假重疊",
+        "額度扣除"
+      ],
+      "enforcement": "SYSTEM",
+      "related_fields": [
+        "leave_type",
+        "start_at",
+        "end_at"
+      ],
+      "sample_questions": [
+        "剩餘時數不夠還能送出嗎？",
+        "同一時段可以送兩張請假單嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-HR-011",
+      "policy_id": "POL-HR-01",
+      "doc_name": "員工差勤管理規章",
+      "articles": [
+        "第 13 條"
+      ],
+      "section_title": "簽核後假別額度何時扣除",
+      "content": "課堂模擬規章。本服務台簽核只改變需求單狀態，不會直接扣除或調整假別額度；額度扣除與調整由人力資源部於既有差勤系統處理。",
+      "summary": "需求單簽核不會直接扣假，額度由人資在既有差勤系統處理。",
+      "department_id": "dept-hr-1",
+      "request_types": [
+        "leave"
+      ],
+      "keywords": [
+        "額度扣除",
+        "簽核後",
+        "假別時數",
+        "差勤系統"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [],
+      "sample_questions": [
+        "請假核准後會自動扣假嗎？",
+        "假別額度是在哪裡調整？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-HR-012",
+      "policy_id": "POL-HR-01",
+      "doc_name": "員工差勤管理規章",
+      "articles": [
+        "第 12 條"
+      ],
+      "section_title": "請假單由誰簽核及能否轉單",
+      "content": "課堂模擬規章。請假單由人力資源部成員簽核，簽核人不能是申請人本人；請假單不得轉出人力資源部。",
+      "summary": "請假由人資簽核，申請人不可自簽，且不能轉出人資部。",
+      "department_id": "dept-hr-1",
+      "request_types": [
+        "leave"
+      ],
+      "keywords": [
+        "請假簽核",
+        "誰核准",
+        "轉單",
+        "人資"
+      ],
+      "enforcement": "SYSTEM",
+      "related_fields": [],
+      "sample_questions": [
+        "請假單由哪個部門簽核？",
+        "請假單可以轉給其他部門嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-HR-013",
+      "policy_id": "POL-HR-01",
+      "doc_name": "員工差勤管理規章",
+      "articles": [
+        "第 15 條",
+        "第 16 條",
+        "第 17 條"
+      ],
+      "section_title": "請假資料有誤、變更或取消怎麼辦",
+      "content": "課堂模擬規章。申請人應確認假別、起訖時間、代理人與備註正確；已提出申請後如假期或假別變更，或取消請假，應儘速通知人資並依指示更新或重新申請，也要通知代理人。本系統沒有專用的請假變更流程。",
+      "summary": "請假資料異動或取消應儘速通知人資與代理人，依指示更新或重提。",
+      "department_id": "dept-hr-1",
+      "request_types": [
+        "leave"
+      ],
+      "keywords": [
+        "取消請假",
+        "修改請假",
+        "資料錯誤",
+        "變更日期",
+        "撤回"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "leave_type",
+        "start_at",
+        "end_at",
+        "agent",
+        "note"
+      ],
+      "sample_questions": [
+        "已送出的請假可以改日期嗎？",
+        "臨時不休假要通知誰？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-HR-014",
+      "policy_id": "POL-HR-01",
+      "doc_name": "員工差勤管理規章",
+      "articles": [
+        "第 18 條",
+        "第 22 條"
+      ],
+      "section_title": "請假交接與備註中的敏感資料",
+      "content": "課堂模擬規章。請假期間須持續處理的工作應交接給代理人，備註可提供必要交接說明；只填處理所需資訊，不要寫入密碼或與申請無關的詳細病歷、健康或他人個資。",
+      "summary": "請假時交接必要工作，備註不填密碼及無關敏感個資。",
+      "department_id": "dept-hr-1",
+      "request_types": [
+        "leave"
+      ],
+      "keywords": [
+        "工作交接",
+        "代理交接",
+        "請假備註",
+        "健康資料",
+        "個資"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "agent",
+        "note"
+      ],
+      "sample_questions": [
+        "請假前要交接什麼？",
+        "備註可以寫病歷或密碼嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-HR-015",
+      "policy_id": "POL-HR-01",
+      "doc_name": "員工差勤管理規章",
+      "articles": [
+        "第 20 條",
+        "第 21 條"
+      ],
+      "section_title": "補登佐證與出勤紀錄疑義",
+      "content": "課堂模擬規章。人資得請申請人補充打卡補登說明或佐證，再確認出勤紀錄；發現出勤紀錄或假別額度有疑義時，提供相關日期與情況向人資查詢。需求單簽核不代表既有差勤系統已同步更新；表單目前沒有強制附件或佐證欄位。",
+      "summary": "補登可能需補說明；出勤紀錄或額度有疑義時向人資查詢。",
+      "department_id": "dept-hr-1",
+      "request_types": [
+        "attendance",
+        "leave"
+      ],
+      "keywords": [
+        "補登佐證",
+        "出勤錯誤",
+        "紀錄疑義",
+        "額度不符",
+        "附件"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [],
+      "sample_questions": [
+        "補登需要附證明嗎？",
+        "出勤紀錄和系統不一樣要問誰？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-IT-003",
+      "policy_id": "POL-IT-01",
+      "doc_name": "資訊安全與遠端連線（VPN）規章",
+      "articles": [
+        "第 3 條"
+      ],
+      "section_title": "VPN 日期限制與單次申請最長期間",
+      "content": "課堂模擬規章。VPN 起始日期不得早於申請當日，截止日期須晚於起始日期；單次使用期間最多 90 日，到期須重新申請。日期先後由系統檢查，90 日上限尚未實作檢查。",
+      "summary": "起始日不能早於申請日，期間最多 90 日但上限未由系統檢查。",
+      "department_id": "dept-it-1",
+      "request_types": [
+        "vpn"
+      ],
+      "keywords": [
+        "VPN期限",
+        "使用期間",
+        "90日",
+        "開始日期",
+        "到期"
+      ],
+      "enforcement": "SYSTEM",
+      "related_fields": [
+        "start_date",
+        "end_date"
+      ],
+      "sample_questions": [
+        "VPN 一次可以申請多久？",
+        "VPN 起始日可以填昨天嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-IT-004",
+      "policy_id": "POL-IT-01",
+      "doc_name": "資訊安全與遠端連線（VPN）規章",
+      "articles": [
+        "第 4 條"
+      ],
+      "section_title": "個人電腦申請 VPN 的安全要求",
+      "content": "課堂模擬規章。以公司配發電腦連線為原則；使用個人電腦須安裝防毒軟體並將作業系統更新至最新版本，資訊部得於核准前要求確認。系統只檢查設備選項，不會檢查防毒或更新狀態。",
+      "summary": "個人電腦須有防毒並更新系統；系統不驗證防護狀態。",
+      "department_id": "dept-it-1",
+      "request_types": [
+        "vpn"
+      ],
+      "keywords": [
+        "個人電腦",
+        "自帶筆電",
+        "防毒",
+        "系統更新",
+        "VPN設備"
+      ],
+      "enforcement": "SYSTEM",
+      "related_fields": [
+        "device"
+      ],
+      "sample_questions": [
+        "可以用自己的電腦連 VPN 嗎？",
+        "個人電腦連 VPN 前要做什麼？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-IT-005",
+      "policy_id": "POL-IT-01",
+      "doc_name": "資訊安全與遠端連線（VPN）規章",
+      "articles": [
+        "第 8 條"
+      ],
+      "section_title": "VPN 申請送出後何時可以使用",
+      "content": "課堂模擬規章。提出 VPN 申請不代表權限已核准或啟用；應等候資訊部通知，並依核准用途及期間使用。",
+      "summary": "提出申請後要等資訊部核准通知，不能視為已開通。",
+      "department_id": "dept-it-1",
+      "request_types": [
+        "vpn"
+      ],
+      "keywords": [
+        "VPN開通",
+        "審核",
+        "核准",
+        "申請進度"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [],
+      "sample_questions": [
+        "送出 VPN 申請就能馬上用嗎？",
+        "要等誰通知 VPN 開通？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-IT-006",
+      "policy_id": "POL-IT-01",
+      "doc_name": "資訊安全與遠端連線（VPN）規章",
+      "articles": [
+        "第 9 條"
+      ],
+      "section_title": "VPN 僅限核准的用途與連線對象",
+      "content": "課堂模擬規章。VPN 僅供申請人因工作需要連線到申請所列系統或主機；不得把連線能力交給他人，或存取未獲授權資源。",
+      "summary": "VPN 僅供本人按核准用途連線，不可轉借或擴大存取範圍。",
+      "department_id": "dept-it-1",
+      "request_types": [
+        "vpn"
+      ],
+      "keywords": [
+        "VPN用途",
+        "連線對象",
+        "轉借帳號",
+        "未授權存取"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "target",
+        "purpose"
+      ],
+      "sample_questions": [
+        "VPN 可以借同事使用嗎？",
+        "可以連到申請以外的主機嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-IT-007",
+      "policy_id": "POL-IT-01",
+      "doc_name": "資訊安全與遠端連線（VPN）規章",
+      "articles": [
+        "第 10 條"
+      ],
+      "section_title": "VPN 到期後停止使用與延長申請",
+      "content": "課堂模擬規章。使用期間屆滿後應停止使用；仍有需要時應於到期前提出延長申請並等候核准。系統沒有自動到期撤權功能。",
+      "summary": "VPN 到期應停止使用，需延長時提前申請；系統不會自動撤權。",
+      "department_id": "dept-it-1",
+      "request_types": [
+        "vpn"
+      ],
+      "keywords": [
+        "VPN到期",
+        "延長權限",
+        "續期",
+        "停止使用",
+        "撤權"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "end_date"
+      ],
+      "sample_questions": [
+        "VPN 到期還能繼續用嗎？",
+        "怎麼延長 VPN 權限？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-IT-008",
+      "policy_id": "POL-IT-01",
+      "doc_name": "資訊安全與遠端連線（VPN）規章",
+      "articles": [
+        "第 11 條"
+      ],
+      "section_title": "VPN 連線設備基本防護",
+      "content": "課堂模擬規章。連線設備應設定螢幕鎖定、安裝更新並維持防毒防護；設備疑似遭入侵或防護失效時，先停止 VPN 並通報資訊部。",
+      "summary": "設備防護失效或疑似遭入侵時停止 VPN 並通報資訊部。",
+      "department_id": "dept-it-1",
+      "request_types": [
+        "vpn"
+      ],
+      "keywords": [
+        "設備防護",
+        "螢幕鎖定",
+        "中毒",
+        "防毒失效"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [],
+      "sample_questions": [
+        "連 VPN 的電腦疑似中毒怎麼辦？",
+        "VPN 電腦需要設定螢幕鎖定嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-IT-009",
+      "policy_id": "POL-IT-01",
+      "doc_name": "資訊安全與遠端連線（VPN）規章",
+      "articles": [
+        "第 12 條"
+      ],
+      "section_title": "公共網路使用 VPN 與離席安全",
+      "content": "課堂模擬規章。使用公共或不可信任網路時，避免在他人可見處處理機密資訊；離開設備時鎖定畫面，不讓 VPN 工作階段無人看管。",
+      "summary": "公共場所使用 VPN 避免暴露機密畫面，離席需鎖定設備。",
+      "department_id": "dept-it-1",
+      "request_types": [
+        "vpn"
+      ],
+      "keywords": [
+        "公共Wi-Fi",
+        "咖啡廳",
+        "離席",
+        "鎖定畫面"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [],
+      "sample_questions": [
+        "在咖啡廳可以連 VPN 嗎？",
+        "離開座位時 VPN 要怎麼處理？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-IT-010",
+      "policy_id": "POL-IT-01",
+      "doc_name": "資訊安全與遠端連線（VPN）規章",
+      "articles": [
+        "第 13 條"
+      ],
+      "section_title": "VPN 存取資料的儲存方式",
+      "content": "課堂模擬規章。透過 VPN 存取的公司資料只依工作需要使用並存於授權位置；不得任意複製至個人雲端、未授權外接裝置或無關服務。",
+      "summary": "公司資料應放在授權位置，不要複製到個人雲端或未授權裝置。",
+      "department_id": "dept-it-1",
+      "request_types": [
+        "vpn"
+      ],
+      "keywords": [
+        "公司資料",
+        "個人雲端",
+        "USB",
+        "資料儲存"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [],
+      "sample_questions": [
+        "可以把公司檔案存到個人雲端嗎？",
+        "VPN 下載的資料可以放隨身碟嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-IT-011",
+      "policy_id": "POL-IT-01",
+      "doc_name": "資訊安全與遠端連線（VPN）規章",
+      "articles": [
+        "第 15 條"
+      ],
+      "section_title": "VPN 連線錯誤如何回報",
+      "content": "課堂模擬規章。VPN 無法連線、頻繁中斷或出現錯誤時，透過一般需求回報發生時間、錯誤文字及使用設備；回報內容須移除密碼、驗證碼及敏感連線資訊。",
+      "summary": "連線異常用一般需求回報時間、錯誤及設備，先移除敏感資訊。",
+      "department_id": "dept-it-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "VPN連不上",
+        "斷線",
+        "錯誤訊息",
+        "連線故障"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [],
+      "sample_questions": [
+        "VPN 一直斷線要怎麼回報？",
+        "錯誤畫面可以截圖送出嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-IT-012",
+      "policy_id": "POL-IT-01",
+      "doc_name": "資訊安全與遠端連線（VPN）規章",
+      "articles": [
+        "第 7 條",
+        "第 19 條"
+      ],
+      "section_title": "釣魚、惡意程式等資安事件如何通報",
+      "content": "課堂模擬規章。發現疑似釣魚郵件、電腦中毒或帳號遭盜用時，先中斷網路並通報資訊部，不要自行刪除可疑檔案。通報時提供發現時間、設備與可觀察現象即可；不要轉寄可疑附件或貼上密碼、憑證及機密資料。",
+      "summary": "疑似資安事件先斷網並通報資訊部，提供事件資訊但不要轉寄附件或機密。",
+      "department_id": "dept-it-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "資安通報",
+        "釣魚郵件",
+        "中毒",
+        "可疑附件",
+        "帳號遭盜"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [],
+      "sample_questions": [
+        "收到釣魚郵件第一步要做什麼？",
+        "可以把可疑附件轉寄給資訊部嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-IT-013",
+      "policy_id": "POL-IT-01",
+      "doc_name": "資訊安全與遠端連線（VPN）規章",
+      "articles": [
+        "第 16 條"
+      ],
+      "section_title": "懷疑 VPN 帳號遭他人使用",
+      "content": "課堂模擬規章。收到非本人登入通知、發現陌生連線或懷疑帳號遭使用時，停止該工作階段並儘速通報資訊部；不要嘗試登入他人帳號。",
+      "summary": "發現陌生登入或疑似帳號遭冒用時停止工作階段並通報資訊部。",
+      "department_id": "dept-it-1",
+      "request_types": [
+        "vpn",
+        "general"
+      ],
+      "keywords": [
+        "帳號被盜",
+        "陌生登入",
+        "帳號濫用",
+        "可疑連線"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [],
+      "sample_questions": [
+        "看到陌生 VPN 登入通知怎麼辦？",
+        "懷疑帳號被別人用要找誰？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-IT-014",
+      "policy_id": "POL-IT-01",
+      "doc_name": "資訊安全與遠端連線（VPN）規章",
+      "articles": [
+        "第 17 條"
+      ],
+      "section_title": "VPN 設備遺失、送修或更換",
+      "content": "課堂模擬規章。用於 VPN 的設備遺失、遭竊、送修或更換時，儘速通知資訊部評估是否停用工作階段或調整權限。",
+      "summary": "VPN 設備遺失或更換應盡快通知資訊部評估權限。",
+      "department_id": "dept-it-1",
+      "request_types": [
+        "vpn",
+        "general"
+      ],
+      "keywords": [
+        "設備遺失",
+        "筆電遭竊",
+        "送修",
+        "更換電腦"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [],
+      "sample_questions": [
+        "VPN 筆電遺失要通報誰？",
+        "換電腦後 VPN 權限怎麼處理？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-IT-015",
+      "policy_id": "POL-IT-01",
+      "doc_name": "資訊安全與遠端連線（VPN）規章",
+      "articles": [
+        "第 1 條",
+        "第 18 條",
+        "第 20 條"
+      ],
+      "section_title": "VPN 權限異動與未授權存取",
+      "content": "課堂模擬規章。此規章用於保護資訊資產並規範遠端連線及帳號使用。工作內容、連線對象或使用人員異動，或已無遠端連線需要時，通知資訊部調整或撤銷權限；系統沒有自動到期撤權功能。規章未涵蓋的存取或事件處理方式也應向資訊部確認，不可因未列限制而推定已獲授權。",
+      "summary": "VPN 用途異動或不再需要時通知資訊部調權；未列明的存取事項先確認。",
+      "department_id": "dept-it-1",
+      "request_types": [
+        "vpn"
+      ],
+      "keywords": [
+        "撤銷VPN",
+        "不再需要",
+        "職務異動",
+        "未授權存取",
+        "調整權限"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "target",
+        "purpose"
+      ],
+      "sample_questions": [
+        "不用 VPN 了要通知誰？",
+        "規章沒寫到的系統可以連嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-GA-003",
+      "policy_id": "POL-GA-01",
+      "doc_name": "設備申請與報修管理規章",
+      "articles": [
+        "第 2 條"
+      ],
+      "section_title": "設備申請要填寫哪些資料",
+      "content": "課堂模擬規章。申請辦公設備須填寫設備品項、數量、用途、需要日期與送交地點；系統會檢查必填欄位。",
+      "summary": "設備申請須提供品項、數量、用途、日期及送交地點。",
+      "department_id": "dept-ga-1",
+      "request_types": [
+        "equipment"
+      ],
+      "keywords": [
+        "設備申請",
+        "申請資料",
+        "送交地點",
+        "用途"
+      ],
+      "enforcement": "SYSTEM",
+      "related_fields": [
+        "item",
+        "quantity",
+        "purpose",
+        "needed_by",
+        "location"
+      ],
+      "sample_questions": [
+        "申請螢幕要提供哪些資料？",
+        "設備送到哪裡要怎麼填？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-GA-004",
+      "policy_id": "POL-GA-01",
+      "doc_name": "設備申請與報修管理規章",
+      "articles": [
+        "第 3 條"
+      ],
+      "section_title": "設備申請數量上限與需要日期",
+      "content": "課堂模擬規章。單次設備申請數量為 1～50 件，且需要日期不得早於申請當日；系統會檢查數量範圍與日期。",
+      "summary": "每次申請 1～50 件，需求日期不可早於申請日。",
+      "department_id": "dept-ga-1",
+      "request_types": [
+        "equipment"
+      ],
+      "keywords": [
+        "設備數量",
+        "申請上限",
+        "需要日期",
+        "50件"
+      ],
+      "enforcement": "SYSTEM",
+      "related_fields": [
+        "quantity",
+        "needed_by"
+      ],
+      "sample_questions": [
+        "一張設備單最多申請幾件？",
+        "可以填昨天為需要日期嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-GA-005",
+      "policy_id": "POL-GA-01",
+      "doc_name": "設備申請與報修管理規章",
+      "articles": [
+        "第 10 條"
+      ],
+      "section_title": "多種設備如何提出申請",
+      "content": "課堂模擬規章。每張設備申請單填寫一種品項；需要多種設備時分別提出，方便逐項核對數量、庫存及交付安排。",
+      "summary": "一張設備申請單填一種品項，多種設備分別提出。",
+      "department_id": "dept-ga-1",
+      "request_types": [
+        "equipment"
+      ],
+      "keywords": [
+        "多種設備",
+        "多個品項",
+        "設備清單",
+        "分開申請"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "item",
+        "quantity"
+      ],
+      "sample_questions": [
+        "同時申請螢幕和鍵盤要怎麼填？",
+        "一張單可以填多種設備嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-GA-006",
+      "policy_id": "POL-GA-01",
+      "doc_name": "設備申請與報修管理規章",
+      "articles": [
+        "第 4 條",
+        "第 11 條"
+      ],
+      "section_title": "設備申請審核與交付時程",
+      "content": "課堂模擬規章。設備申請須經權責人員審核；提出申請不代表已核准或已有庫存。庫存品項於核准後 5 個工作日內送達，無庫存時由總務另行通知預計時程。",
+      "summary": "申請需審核；庫存設備核准後 5 個工作日內送達，缺貨另行通知。",
+      "department_id": "dept-ga-1",
+      "request_types": [
+        "equipment"
+      ],
+      "keywords": [
+        "設備交期",
+        "多久送到",
+        "庫存",
+        "核准",
+        "審核"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "needed_by"
+      ],
+      "sample_questions": [
+        "螢幕核准後多久會送到？",
+        "沒有庫存會怎麼通知？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-GA-007",
+      "policy_id": "POL-GA-01",
+      "doc_name": "設備申請與報修管理規章",
+      "articles": [
+        "第 9 條"
+      ],
+      "section_title": "設備申請的用途與需求說明",
+      "content": "課堂模擬規章。申請人應說明設備用途及實際需要，申請品項以工作所需為限；設備故障應提出報修，需對外購買則依採購流程辦理。",
+      "summary": "設備申請說明實際工作用途；故障走報修，對外購買走採購。",
+      "department_id": "dept-ga-1",
+      "request_types": [
+        "equipment"
+      ],
+      "keywords": [
+        "設備用途",
+        "工作需要",
+        "申請理由",
+        "報修或採購"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "item",
+        "purpose"
+      ],
+      "sample_questions": [
+        "設備申請的用途要怎麼寫？",
+        "設備壞掉可以再申請一台嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-GA-008",
+      "policy_id": "POL-GA-01",
+      "doc_name": "設備申請與報修管理規章",
+      "articles": [
+        "第 6 條",
+        "第 15 條"
+      ],
+      "section_title": "報修需要提供的內容與附件",
+      "content": "課堂模擬規章。報修時填寫故障設備、所在位置、故障狀況與緊急程度；可附不含敏感資料的錯誤訊息或照片，避免拍到密碼、個資或機密畫面。",
+      "summary": "報修需提供設備、位置、故障狀況與急迫性；附件不可含敏感資料。",
+      "department_id": "dept-ga-1",
+      "request_types": [
+        "repair"
+      ],
+      "keywords": [
+        "報修資料",
+        "故障設備",
+        "所在位置",
+        "錯誤訊息",
+        "報修照片"
+      ],
+      "enforcement": "SYSTEM",
+      "related_fields": [
+        "asset",
+        "location",
+        "symptom",
+        "urgency"
+      ],
+      "sample_questions": [
+        "報修要填哪些內容？",
+        "報修可以附故障照片嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-GA-009",
+      "policy_id": "POL-GA-01",
+      "doc_name": "設備申請與報修管理規章",
+      "articles": [
+        "第 14 條"
+      ],
+      "section_title": "設備移動或借給他人前要做什麼",
+      "content": "課堂模擬規章。設備移至其他辦公地點、借予他人或供活動使用前，應依總務與硬體組的管理方式登記或取得同意；有設備借用需求時先向總務確認適用流程。",
+      "summary": "設備移動、借用或供活動使用前，先登記或取得總務同意。",
+      "department_id": "dept-ga-1",
+      "request_types": [
+        "equipment"
+      ],
+      "keywords": [
+        "設備借用",
+        "移動設備",
+        "借給同事",
+        "活動設備"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "item",
+        "location"
+      ],
+      "sample_questions": [
+        "公司螢幕可以借給同事嗎？",
+        "設備搬到別的辦公地點要登記嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-GA-010",
+      "policy_id": "POL-GA-01",
+      "doc_name": "設備申請與報修管理規章",
+      "articles": [
+        "第 18 條"
+      ],
+      "section_title": "報修後如何配合檢查與更新狀況",
+      "content": "課堂模擬規章。總務安排檢查或維修時，申請人應配合提供設備使用狀況；故障已排除、影響改變或設備無法取得時，更新需求單或通知承辦人。",
+      "summary": "配合維修檢查；故障狀況改變時通知承辦人。",
+      "department_id": "dept-ga-1",
+      "request_types": [
+        "repair"
+      ],
+      "keywords": [
+        "維修安排",
+        "故障排除",
+        "更新報修",
+        "承辦人"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "asset",
+        "location",
+        "symptom"
+      ],
+      "sample_questions": [
+        "設備自己恢復了要通知嗎？",
+        "維修人員來之前需要做什麼？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-GA-011",
+      "policy_id": "POL-GA-01",
+      "doc_name": "設備申請與報修管理規章",
+      "articles": [
+        "第 19 條"
+      ],
+      "section_title": "送修前的資料與密碼保護",
+      "content": "課堂模擬規章。送修前關閉個人工作階段並移除可安全移除的個人資料；不要在報修內容提供密碼或驗證碼。無法安全處理時，先詢問總務或資訊部。",
+      "summary": "送修前保護個人資料，不要提供密碼；無法處理先詢問。",
+      "department_id": "dept-ga-1",
+      "request_types": [
+        "repair"
+      ],
+      "keywords": [
+        "送修資料",
+        "密碼",
+        "個人資料",
+        "硬碟"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "asset",
+        "symptom"
+      ],
+      "sample_questions": [
+        "送修電腦前要先刪資料嗎？",
+        "維修單需要填登入密碼嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-GA-012",
+      "policy_id": "POL-GA-01",
+      "doc_name": "設備申請與報修管理規章",
+      "articles": [
+        "第 20 條"
+      ],
+      "section_title": "設備遺失、遭竊或重大損壞",
+      "content": "課堂模擬規章。設備遺失、遭竊或有重大損壞時，儘速通知總務與硬體組；若涉及帳號、資料或資安疑慮，也應同步通報資訊管理一部。",
+      "summary": "設備遺失或遭竊要通知總務，有資安疑慮也通知資訊部。",
+      "department_id": "dept-ga-1",
+      "request_types": [
+        "repair",
+        "equipment"
+      ],
+      "keywords": [
+        "設備遺失",
+        "設備遭竊",
+        "筆電不見",
+        "重大損壞"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "location"
+      ],
+      "sample_questions": [
+        "公司筆電不見了要通知誰？",
+        "設備遭竊需要通報資訊部嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-GA-015",
+      "policy_id": "POL-GA-01",
+      "doc_name": "設備申請與報修管理規章",
+      "articles": [
+        "第 21 條"
+      ],
+      "section_title": "設備停用或離職時如何歸還",
+      "content": "課堂模擬規章。設備不再使用、員工離職或總務通知歸還時，連同配件依指定方式交回；交接時說明已知故障或缺件情形。",
+      "summary": "設備停用或離職時依指定方式連配件歸還，並說明故障或缺件。",
+      "department_id": "dept-ga-1",
+      "request_types": [
+        "equipment"
+      ],
+      "keywords": [
+        "設備歸還",
+        "離職交接",
+        "配件",
+        "停用"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "item",
+        "location"
+      ],
+      "sample_questions": [
+        "離職時筆電要還給誰？",
+        "配件不齊要怎麼交回？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-GA-016",
+      "policy_id": "POL-GA-01",
+      "doc_name": "設備申請與報修管理規章",
+      "articles": [
+        "第 1 條",
+        "第 22 條"
+      ],
+      "section_title": "設備規章未涵蓋的事項",
+      "content": "課堂模擬規章。這份規章涵蓋辦公設備申請、配發與故障報修；未涵蓋的設備借用、場地設施或特殊採購情形，由總務或採購依權責確認，不應把模擬門檻或時效視為真實企業承諾。",
+      "summary": "規章未列的設備、場地或特殊採購問題，向總務或採購確認。",
+      "department_id": "dept-ga-1",
+      "request_types": [
+        "equipment",
+        "repair",
+        "purchase"
+      ],
+      "keywords": [
+        "規章範圍",
+        "設備規定",
+        "場地設施",
+        "特殊採購"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [],
+      "sample_questions": [
+        "這份規章涵蓋哪些設備事項？",
+        "規章沒寫的場地問題要問誰？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-GA-017",
+      "policy_id": "POL-GA-01",
+      "doc_name": "設備申請與報修管理規章",
+      "articles": [
+        "第 13 條"
+      ],
+      "section_title": "領用設備的保管責任",
+      "content": "課堂模擬規章。領用人應確認設備及配件狀況，妥善保管並依工作用途使用；不得擅自轉交、拆解、改裝或移作未核准用途。",
+      "summary": "領用後妥善保管設備，不擅自轉交、拆解或改裝。",
+      "department_id": "dept-ga-1",
+      "request_types": [
+        "equipment"
+      ],
+      "keywords": [
+        "設備保管",
+        "領用責任",
+        "設備改裝",
+        "轉交"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "item"
+      ],
+      "sample_questions": [
+        "領到的設備可以借給同事嗎？",
+        "可以自行拆開設備清潔嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-HR-016",
+      "policy_id": "POL-HR-01",
+      "doc_name": "員工差勤管理規章",
+      "articles": [
+        "第 24 條"
+      ],
+      "section_title": "提出請假前應核對的資料",
+      "content": "課堂模擬規章。提出請假前核對假別、起訖時間、代理人及備註；送出後發現錯誤時通知人資依流程處理。系統檢查欄位不代表申請已獲核准。",
+      "summary": "送出前核對假別、時間與代理人；欄位檢查不等於核准。",
+      "department_id": "dept-hr-1",
+      "request_types": [
+        "leave"
+      ],
+      "keywords": [
+        "請假資料",
+        "送出前確認",
+        "起訖時間",
+        "代理人"
+      ],
+      "enforcement": "SYSTEM",
+      "related_fields": [
+        "leave_type",
+        "start_at",
+        "end_at",
+        "agent",
+        "note"
+      ],
+      "sample_questions": [
+        "送出請假前要確認哪些資料？",
+        "欄位都填完就代表請假核准了嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-HR-017",
+      "policy_id": "POL-HR-01",
+      "doc_name": "員工差勤管理規章",
+      "articles": [
+        "第 25 條"
+      ],
+      "section_title": "送出請假後如何確認簽核結果",
+      "content": "課堂模擬規章。申請人應依需求單狀態確認簽核結果；已送出不代表已核准，應以系統顯示的核准結果為準。遭退回或拒絕時，依簽核意見補資料或洽人資確認。",
+      "summary": "請依需求單狀態確認結果，送出不等於核准。",
+      "department_id": "dept-hr-1",
+      "request_types": [
+        "leave"
+      ],
+      "keywords": [
+        "請假核准",
+        "簽核結果",
+        "退回",
+        "需求單狀態"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [],
+      "sample_questions": [
+        "請假送出後就可以休假了嗎？",
+        "請假被退回後要怎麼辦？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-HR-018",
+      "policy_id": "POL-HR-01",
+      "doc_name": "員工差勤管理規章",
+      "articles": [
+        "第 26 條"
+      ],
+      "section_title": "突發狀況下無法提出請假申請",
+      "content": "課堂模擬規章。突發狀況導致無法使用系統提出申請時，在情況允許後儘速聯絡人資確認補辦方式；規章不授權他人代替員工提出或確認，也不代表系統支援代辦。",
+      "summary": "無法使用系統時，情況允許後聯絡人資確認補辦方式。",
+      "department_id": "dept-hr-1",
+      "request_types": [
+        "leave"
+      ],
+      "keywords": [
+        "突發請假",
+        "無法登入",
+        "補辦",
+        "代替申請"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [],
+      "sample_questions": [
+        "突然生病不能登入系統請假怎麼辦？",
+        "同事可以替我送出請假單嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-IT-016",
+      "policy_id": "POL-IT-01",
+      "doc_name": "資訊安全與遠端連線（VPN）規章",
+      "articles": [
+        "第 21 條"
+      ],
+      "section_title": "VPN 中斷或維護時如何處理",
+      "content": "課堂模擬規章。VPN 中斷或資訊部通知維護時，停止反覆嘗試連線，記下發生時間與錯誤訊息，待通知恢復後再試；需要協助時以一般需求回報。",
+      "summary": "VPN 中斷或維護時記下時間與錯誤，待恢復通知後再試。",
+      "department_id": "dept-it-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "VPN中斷",
+        "VPN維護",
+        "服務恢復",
+        "錯誤訊息"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [],
+      "sample_questions": [
+        "VPN 維護中一直連不上怎麼辦？",
+        "VPN 斷線要記下哪些資訊？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-IT-017",
+      "policy_id": "POL-IT-01",
+      "doc_name": "資訊安全與遠端連線（VPN）規章",
+      "articles": [
+        "第 22 條"
+      ],
+      "section_title": "設備不符合 VPN 安全要求時",
+      "content": "課堂模擬規章。設備未符合防毒、更新等安全要求，或需要使用申請以外的設備時，先停止連線並詢問資訊部；取得確認前不得自行視為可例外使用。系統不檢查設備狀態或例外核准。",
+      "summary": "設備未達安全要求或更換設備時，先停止連線並詢問資訊部。",
+      "department_id": "dept-it-1",
+      "request_types": [
+        "vpn"
+      ],
+      "keywords": [
+        "VPN例外",
+        "設備不符",
+        "更換設備",
+        "防毒狀態"
+      ],
+      "enforcement": "PLANNED",
+      "related_fields": [
+        "device"
+      ],
+      "sample_questions": [
+        "防毒軟體過期還能連 VPN 嗎？",
+        "換另一台電腦用 VPN 前要做什麼？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-GA-018",
+      "policy_id": "POL-GA-01",
+      "doc_name": "設備申請與報修管理規章",
+      "articles": [
+        "第 23 條"
+      ],
+      "section_title": "領取設備時如何驗收",
+      "content": "課堂模擬規章。領取設備時核對品項、配件與外觀；發現品項不符、缺件或明顯損壞時，先通知總務確認，再開始使用或辦理交接。",
+      "summary": "領取時核對設備、配件及外觀，有異常先通知總務。",
+      "department_id": "dept-ga-1",
+      "request_types": [
+        "equipment"
+      ],
+      "keywords": [
+        "設備驗收",
+        "領取設備",
+        "缺少配件",
+        "設備損壞"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "item",
+        "location"
+      ],
+      "sample_questions": [
+        "領到設備要檢查什麼？",
+        "設備缺配件要先使用還是通知總務？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-GA-019",
+      "policy_id": "POL-GA-01",
+      "doc_name": "設備申請與報修管理規章",
+      "articles": [
+        "第 24 條"
+      ],
+      "section_title": "維修後如何確認故障已排除",
+      "content": "課堂模擬規章。設備返還或維修完成後，在安全可行時確認原故障是否排除；問題仍存在或再次發生時，更新原報修需求或通知承辦人。",
+      "summary": "維修後確認故障狀況，問題仍在時更新原報修或通知承辦人。",
+      "department_id": "dept-ga-1",
+      "request_types": [
+        "repair"
+      ],
+      "keywords": [
+        "維修完成",
+        "故障未排除",
+        "再次故障",
+        "報修更新"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "asset",
+        "symptom"
+      ],
+      "sample_questions": [
+        "維修後設備還是故障怎麼辦？",
+        "修好了還需要確認或回報嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-GA-020",
+      "policy_id": "POL-GA-01",
+      "doc_name": "設備申請與報修管理規章",
+      "articles": [
+        "第 25 條"
+      ],
+      "section_title": "外部維修人員處理設備時的資料保護",
+      "content": "課堂模擬規章。外部人員維修設備時由總務協調交接；不可提供帳號密碼或驗證碼。涉及公司或個人資料時，先做可安全執行的資料保護，無法確認時詢問資訊部。",
+      "summary": "外部維修時不提供密碼，資料保護有疑問先詢問資訊部。",
+      "department_id": "dept-ga-1",
+      "request_types": [
+        "repair"
+      ],
+      "keywords": [
+        "外部維修",
+        "維修人員",
+        "設備資料",
+        "密碼保護"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "asset",
+        "symptom"
+      ],
+      "sample_questions": [
+        "外部維修人員可以要我的電腦密碼嗎？",
+        "送外修前資料要怎麼處理？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-FIN-001",
+      "policy_id": "POL-FIN-01",
+      "doc_name": "財務作業與費用管理規章",
+      "articles": [
+        "第 1 條"
+      ],
+      "section_title": "財務規章涵蓋哪些作業",
+      "content": "課堂模擬規章。規範模擬環境中的費用報支、差旅核銷、請款、零用金及預算查詢。",
+      "summary": "財務規章涵蓋報支、差旅核銷、請款、零用金與預算查詢。",
+      "department_id": "dept-fin-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "財務規章",
+        "費用報支",
+        "差旅核銷",
+        "預算"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "財務部處理哪些問題？",
+        "這份規章涵蓋哪些財務作業？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-FIN-002",
+      "policy_id": "POL-FIN-01",
+      "doc_name": "財務作業與費用管理規章",
+      "articles": [
+        "第 2 條"
+      ],
+      "section_title": "財務需求要找財務部還是其他部門",
+      "content": "課堂模擬規章。財務規章處理費用與預算事項；新增商品、服務或供應商採購需求由採購部處理。薪資及個人假別額度不在本規章範圍。",
+      "summary": "費用和預算找財務部；新增採購找採購部。",
+      "department_id": "dept-fin-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "財務還是採購",
+        "費用",
+        "薪資",
+        "假別額度"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "付款進度要問哪個部門？",
+        "買新軟體是找財務還是採購？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-FIN-003",
+      "policy_id": "POL-FIN-01",
+      "doc_name": "財務作業與費用管理規章",
+      "articles": [
+        "第 3 條"
+      ],
+      "section_title": "費用申請人與主管各自負責什麼",
+      "content": "課堂模擬規章。申請人提供真實完整且可核對的交易資料；部門主管依職責確認業務目的與預算來源，財務部檢視憑證及財務處理資訊。",
+      "summary": "申請人備妥交易資料，主管確認目的與預算，財務檢視憑證。",
+      "department_id": "dept-fin-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "申請人責任",
+        "主管核准",
+        "預算來源",
+        "財務審核"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "報支資料由誰確認？",
+        "主管需要確認哪些費用資訊？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-FIN-004",
+      "policy_id": "POL-FIN-01",
+      "doc_name": "財務作業與費用管理規章",
+      "articles": [
+        "第 4 條"
+      ],
+      "section_title": "費用報支要提供哪些資料",
+      "content": "課堂模擬規章。一般需求說明應列費用日期、用途、類別、金額、所屬部門或專案及憑證資訊；目前沒有專用報支表單或附件欄位。",
+      "summary": "報支說明日期、用途、類別、金額、部門或專案及憑證資訊。",
+      "department_id": "dept-fin-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "費用報支",
+        "報帳資料",
+        "報支欄位",
+        "憑證資訊"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "報帳需要提供哪些資料？",
+        "沒有專用報支表單要怎麼說明？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-FIN-005",
+      "policy_id": "POL-FIN-01",
+      "doc_name": "財務作業與費用管理規章",
+      "articles": [
+        "第 5 條"
+      ],
+      "section_title": "差旅費核銷要整理什麼",
+      "content": "課堂模擬規章。說明出差期間、目的、費用項目與金額，並按項目整理憑證；如有預先核准或行程變更資料，一併說明。",
+      "summary": "差旅核銷列出期間、目的、費用項目與金額，並整理憑證。",
+      "department_id": "dept-fin-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "差旅費",
+        "出差核銷",
+        "交通住宿",
+        "行程變更"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "出差費用要怎麼報支？",
+        "行程有變更要附上說明嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-FIN-006",
+      "policy_id": "POL-FIN-01",
+      "doc_name": "財務作業與費用管理規章",
+      "articles": [
+        "第 6 條"
+      ],
+      "section_title": "發票或憑證要檢查哪些資訊",
+      "content": "課堂模擬規章。憑證資料應能辨識交易日期、項目、金額及交易對象；不得以自行修改內容取代原始憑證。是否符合正式稅務規定須另行查證。",
+      "summary": "憑證應可辨識日期、項目、金額及交易對象，不可自行改寫。",
+      "department_id": "dept-fin-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "發票",
+        "憑證",
+        "收據",
+        "稅務"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "報支憑證要有什麼資料？",
+        "可以自行修改收據內容嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-FIN-007",
+      "policy_id": "POL-FIN-01",
+      "doc_name": "財務作業與費用管理規章",
+      "articles": [
+        "第 7 條"
+      ],
+      "section_title": "憑證遺失或內容不清楚怎麼辦",
+      "content": "課堂模擬規章。憑證遺失、模糊或資料不完整時，說明原因並洽財務部確認可接受的補充資料；不可自行製作或改寫憑證。",
+      "summary": "憑證有缺漏時說明原因並問財務部，不可自行製作替代。",
+      "department_id": "dept-fin-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "憑證遺失",
+        "收據模糊",
+        "補件",
+        "發票不完整"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "收據弄丟了還能報帳嗎？",
+        "發票金額看不清楚怎麼辦？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-FIN-008",
+      "policy_id": "POL-FIN-01",
+      "doc_name": "財務作業與費用管理規章",
+      "articles": [
+        "第 8 條"
+      ],
+      "section_title": "資料齊全是否代表報支已核准",
+      "content": "課堂模擬規章。財務部可要求補充資料；資料齊全不代表核銷已核准，應以需求單簽核狀態及財務部通知為準。",
+      "summary": "資料齊全不等於核准，請查看簽核狀態及財務部通知。",
+      "department_id": "dept-fin-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "報支核准",
+        "費用審核",
+        "補充資料",
+        "簽核狀態"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "憑證都附了就代表報帳核准嗎？",
+        "財務要求補件代表被拒絕了嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-FIN-009",
+      "policy_id": "POL-FIN-01",
+      "doc_name": "財務作業與費用管理規章",
+      "articles": [
+        "第 9 條"
+      ],
+      "section_title": "如何查詢報支或請款進度",
+      "content": "課堂模擬規章。提供需求單識別資訊、申請日期、金額及交易對象等必要線索，由財務部依可查資料回覆；送單不代表款項已支付。",
+      "summary": "查進度提供需求單、日期、金額與交易對象；送單不等於已付款。",
+      "department_id": "dept-fin-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "請款進度",
+        "付款進度",
+        "報帳查詢",
+        "款項未到"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "報帳進度要怎麼查？",
+        "需求單送出後款項就會匯出嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-FIN-010",
+      "policy_id": "POL-FIN-01",
+      "doc_name": "財務作業與費用管理規章",
+      "articles": [
+        "第 10 條"
+      ],
+      "section_title": "部門預算查詢要說明哪些條件",
+      "content": "課堂模擬規章。說明部門、預算期間、專案或預算科目；回覆依財務部可提供資料，不得把估算或待更新數字當成已核定餘額。",
+      "summary": "預算查詢提供部門、期間及科目；估算值不等於核定餘額。",
+      "department_id": "dept-fin-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "部門預算",
+        "預算餘額",
+        "預算期間",
+        "預算科目"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "要查部門剩餘預算要提供什麼？",
+        "估算的預算數字可以當成正式餘額嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-FIN-011",
+      "policy_id": "POL-FIN-01",
+      "doc_name": "財務作業與費用管理規章",
+      "articles": [
+        "第 11 條"
+      ],
+      "section_title": "供應商請款與新增採購的分流",
+      "content": "課堂模擬規章。供應商既有請款或付款狀態由財務部協助查詢；新增商品、服務或供應商採購應走採購申請，由採購部處理。",
+      "summary": "查既有款項找財務部；新增採購找採購部。",
+      "department_id": "dept-fin-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "供應商請款",
+        "付款",
+        "新增採購",
+        "採購分流"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "供應商問款項何時支付要找誰？",
+        "想買新的服務要送財務還是採購？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-FIN-012",
+      "policy_id": "POL-FIN-01",
+      "doc_name": "財務作業與費用管理規章",
+      "articles": [
+        "第 12 條"
+      ],
+      "section_title": "零用金支用或補充要提供什麼",
+      "content": "課堂模擬規章。說明零用金用途、日期、金額、經手人及憑證狀況；補充或核銷方式由財務部依模擬程序確認，規章未設定現金額度或單筆上限。",
+      "summary": "零用金需求列出用途、日期、金額、經手人及憑證，不自行推定額度。",
+      "department_id": "dept-fin-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "零用金",
+        "零用金核銷",
+        "現金支用",
+        "零用金額度"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "零用金支用要提供哪些資料？",
+        "零用金有固定上限嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-FIN-013",
+      "policy_id": "POL-FIN-01",
+      "doc_name": "財務作業與費用管理規章",
+      "articles": [
+        "第 13 條"
+      ],
+      "section_title": "費用資料被退回後怎麼更正",
+      "content": "課堂模擬規章。依財務部或簽核意見補充說明；更正不得覆蓋或隱匿原始交易事實，必要時重新提出需求。",
+      "summary": "依退回意見補正，保留並如實說明原交易資料。",
+      "department_id": "dept-fin-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "報支退回",
+        "更正資料",
+        "補件",
+        "重新申請"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "報帳退回後要怎麼修正？",
+        "可以把原來的交易日期改掉嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-FIN-014",
+      "policy_id": "POL-FIN-01",
+      "doc_name": "財務作業與費用管理規章",
+      "articles": [
+        "第 14 條"
+      ],
+      "section_title": "報支內容不可提交哪些敏感資料",
+      "content": "課堂模擬規章。只提供處理所需交易資訊；不得公開完整銀行帳號、身分證件、登入密碼、驗證碼或未遮蔽的個人財務文件。",
+      "summary": "財務需求避免貼上完整銀行資料、證件、密碼或未遮蔽文件。",
+      "department_id": "dept-fin-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "銀行帳號",
+        "財務個資",
+        "密碼",
+        "憑證遮蔽"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "可以把完整銀行帳號貼在需求單嗎？",
+        "上傳財務文件前要遮住什麼？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-FIN-015",
+      "policy_id": "POL-FIN-01",
+      "doc_name": "財務作業與費用管理規章",
+      "articles": [
+        "第 15 條"
+      ],
+      "section_title": "財務規章沒有列明的報支問題",
+      "content": "課堂模擬規章。規章未訂報支期限、可核銷項目、金額上限或稅務判斷；遇特殊費用或未列情形，向財務部確認，不要自行推定可報支。",
+      "summary": "未列明的費用、期限或稅務問題先向財務部確認。",
+      "department_id": "dept-fin-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "特殊費用",
+        "報支期限",
+        "核銷上限",
+        "規章未列"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "這筆費用能不能報帳但規章沒寫？",
+        "報支期限和金額上限是多少？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-PUR-001",
+      "policy_id": "POL-PUR-01",
+      "doc_name": "採購需求與供應商管理規章",
+      "articles": [
+        "第 1 條"
+      ],
+      "section_title": "採購規章涵蓋哪些工作",
+      "content": "課堂模擬規章。規範模擬環境中的採購需求受理、詢價、比較、訂購、供應商資料及到貨驗收。",
+      "summary": "採購規章涵蓋需求、詢比價、訂購、供應商與驗收。",
+      "department_id": "dept-pur-1",
+      "request_types": [
+        "purchase"
+      ],
+      "keywords": [
+        "採購規章",
+        "詢價",
+        "比價",
+        "驗收"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [],
+      "sample_questions": [
+        "採購部負責哪些作業？",
+        "這份採購規章包含什麼？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-PUR-002",
+      "policy_id": "POL-PUR-01",
+      "doc_name": "採購需求與供應商管理規章",
+      "articles": [
+        "第 2 條"
+      ],
+      "section_title": "設備申請、報修和採購怎麼區分",
+      "content": "課堂模擬規章。對外購買物品、耗材、軟體授權或服務走採購申請；由總務配發辦公設備走設備申請，故障維修走報修。",
+      "summary": "對外購買走採購；申請配發設備走設備申請；故障走報修。",
+      "department_id": "dept-pur-1",
+      "request_types": [
+        "purchase",
+        "equipment",
+        "repair"
+      ],
+      "keywords": [
+        "採購還是設備申請",
+        "買設備",
+        "報修",
+        "辦公設備"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [],
+      "sample_questions": [
+        "想買辦公用品要選什麼需求？",
+        "壞掉的設備應該走採購還是報修？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-PUR-003",
+      "policy_id": "POL-PUR-01",
+      "doc_name": "採購需求與供應商管理規章",
+      "articles": [
+        "第 3 條"
+      ],
+      "section_title": "採購申請人要負責哪些資料",
+      "content": "課堂模擬規章。申請人應提供真實的業務需求、數量、預估總金額及需要日期；不得拆分或錯列需求以規避核准或審核。",
+      "summary": "如實說明需求、數量、預估金額與日期，不可拆單規避審核。",
+      "department_id": "dept-pur-1",
+      "request_types": [
+        "purchase"
+      ],
+      "keywords": [
+        "採購用途",
+        "預估金額",
+        "拆單",
+        "採購申請人"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "item",
+        "quantity",
+        "budget",
+        "purpose",
+        "needed_by"
+      ],
+      "sample_questions": [
+        "採購申請要說明哪些內容？",
+        "可以把一個採購需求拆成幾張單避開審核嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-PUR-004",
+      "policy_id": "POL-PUR-01",
+      "doc_name": "採購需求與供應商管理規章",
+      "articles": [
+        "第 4 條"
+      ],
+      "section_title": "採購表單欄位與系統檢查",
+      "content": "課堂模擬規章。採購申請須填品項、數量、預估總金額、用途與需要日期；建議供應商可不填。系統檢查數量 1～999 整數、金額為新臺幣整數且在欄位範圍內、需要日期不早於申請日；品項和用途依欄位長度驗證。",
+      "summary": "必填品項、數量、預估金額、用途及日期；系統驗證數量、金額與日期。",
+      "department_id": "dept-pur-1",
+      "request_types": [
+        "purchase"
+      ],
+      "keywords": [
+        "採購欄位",
+        "必填資料",
+        "數量上限",
+        "預算欄位"
+      ],
+      "enforcement": "SYSTEM",
+      "related_fields": [
+        "item",
+        "quantity",
+        "budget",
+        "purpose",
+        "needed_by",
+        "supplier"
+      ],
+      "sample_questions": [
+        "採購單哪些欄位必填？",
+        "採購數量和金額有什麼系統限制？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-PUR-005",
+      "policy_id": "POL-PUR-01",
+      "doc_name": "採購需求與供應商管理規章",
+      "articles": [
+        "第 5 條"
+      ],
+      "section_title": "哪些需求應提出採購申請",
+      "content": "課堂模擬規章。對外購買商品、耗材、軟體授權或服務，提出採購申請；總務配發設備走設備申請，設備故障走報修。",
+      "summary": "對外購買商品或服務走採購，設備配發與維修另走專用類型。",
+      "department_id": "dept-pur-1",
+      "request_types": [
+        "purchase",
+        "equipment"
+      ],
+      "keywords": [
+        "對外購買",
+        "採購需求",
+        "軟體授權",
+        "耗材"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [],
+      "sample_questions": [
+        "要買軟體授權要找哪個部門？",
+        "公司要對外購買耗材怎麼申請？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-PUR-006",
+      "policy_id": "POL-PUR-01",
+      "doc_name": "採購需求與供應商管理規章",
+      "articles": [
+        "第 6 條"
+      ],
+      "section_title": "預估金額是否代表預算核准",
+      "content": "課堂模擬規章。預估總金額應涵蓋已知採購成本並說明估算基礎；填入金額不代表預算已核准、報價已確認或採購已承諾。",
+      "summary": "預估金額不是預算核准、正式報價或採購承諾。",
+      "department_id": "dept-pur-1",
+      "request_types": [
+        "purchase"
+      ],
+      "keywords": [
+        "預估總金額",
+        "預算核准",
+        "報價",
+        "採購承諾"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "budget"
+      ],
+      "sample_questions": [
+        "填了預估金額就代表預算核准嗎？",
+        "採購表單的預算可以先估嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-PUR-007",
+      "policy_id": "POL-PUR-01",
+      "doc_name": "採購需求與供應商管理規章",
+      "articles": [
+        "第 7 條"
+      ],
+      "section_title": "建議供應商欄位是否必填",
+      "content": "課堂模擬規章。申請人可填建議供應商及理由；該欄位為選填，未提供建議供應商不影響提出申請。",
+      "summary": "建議供應商可以不填，採購部仍會依需求處理。",
+      "department_id": "dept-pur-1",
+      "request_types": [
+        "purchase"
+      ],
+      "keywords": [
+        "供應商",
+        "建議廠商",
+        "供應商必填",
+        "廠商推薦"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "supplier"
+      ],
+      "sample_questions": [
+        "沒有指定供應商可以送採購嗎？",
+        "建議廠商欄位一定要填嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-PUR-008",
+      "policy_id": "POL-PUR-01",
+      "doc_name": "採購需求與供應商管理規章",
+      "articles": [
+        "第 8 條"
+      ],
+      "section_title": "採購如何詢價或比較供應商",
+      "content": "課堂模擬規章。採購部依品項規格、數量、交期及可取得的供應商資料進行詢價或比較；模擬規章未設定固定報價家數或評選公式。",
+      "summary": "採購依需求與可取得資料詢比價，沒有固定比價家數規定。",
+      "department_id": "dept-pur-1",
+      "request_types": [
+        "purchase"
+      ],
+      "keywords": [
+        "詢價",
+        "比價",
+        "報價家數",
+        "供應商比較"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "item",
+        "quantity",
+        "needed_by",
+        "supplier"
+      ],
+      "sample_questions": [
+        "採購一定要找幾家報價？",
+        "採購如何比較供應商？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-PUR-009",
+      "policy_id": "POL-PUR-01",
+      "doc_name": "採購需求與供應商管理規章",
+      "articles": [
+        "第 9 條"
+      ],
+      "section_title": "提出採購申請是否代表已核准",
+      "content": "課堂模擬規章。採購需求須經權責人員審核；提出申請或取得詢價不代表訂單已核准，也不代表已對供應商承諾購買。",
+      "summary": "申請或詢價不代表核准下單或已承諾購買。",
+      "department_id": "dept-pur-1",
+      "request_types": [
+        "purchase"
+      ],
+      "keywords": [
+        "採購核准",
+        "詢價完成",
+        "下單",
+        "採購進度"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "item",
+        "budget"
+      ],
+      "sample_questions": [
+        "送出採購單就代表核准了嗎？",
+        "詢到價格後可以直接下單嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-PUR-010",
+      "policy_id": "POL-PUR-01",
+      "doc_name": "採購需求與供應商管理規章",
+      "articles": [
+        "第 10 條"
+      ],
+      "section_title": "誰可以向供應商下單",
+      "content": "課堂模擬規章。核准後由採購部辦理下單；申請人不得自行代表公司下單。採購條件變更時先通知採購部確認是否需重新審核。",
+      "summary": "核准後由採購部下單，申請人不可自行代表公司下單。",
+      "department_id": "dept-pur-1",
+      "request_types": [
+        "purchase"
+      ],
+      "keywords": [
+        "誰下單",
+        "供應商訂單",
+        "變更採購",
+        "採購核准"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "item",
+        "quantity",
+        "budget",
+        "supplier"
+      ],
+      "sample_questions": [
+        "採購核准後誰負責下單？",
+        "我可以先跟供應商訂購嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-PUR-011",
+      "policy_id": "POL-PUR-01",
+      "doc_name": "採購需求與供應商管理規章",
+      "articles": [
+        "第 11 條"
+      ],
+      "section_title": "新增供應商資料要注意什麼",
+      "content": "課堂模擬規章。依採購部要求提供必要公司資訊與聯絡資料；不得在一般需求或未授權管道傳送銀行憑證、登入資料或其他敏感資訊。",
+      "summary": "供應商資料依要求提供，避免在一般需求貼上銀行或登入機密。",
+      "department_id": "dept-pur-1",
+      "request_types": [
+        "purchase"
+      ],
+      "keywords": [
+        "新增供應商",
+        "供應商資料",
+        "銀行資料",
+        "敏感資訊"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "supplier"
+      ],
+      "sample_questions": [
+        "新增供應商需要提供哪些資料？",
+        "可以在需求說明貼供應商銀行帳戶嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-PUR-012",
+      "policy_id": "POL-PUR-01",
+      "doc_name": "採購需求與供應商管理規章",
+      "articles": [
+        "第 12 條"
+      ],
+      "section_title": "收到採購品項後如何驗收",
+      "content": "課堂模擬規章。核對訂購的品項、規格、數量及可見狀況；發現短少、損壞或規格不符時，保留交付資訊並通知採購部。",
+      "summary": "到貨核對品項、規格與數量，有差異時通知採購部。",
+      "department_id": "dept-pur-1",
+      "request_types": [
+        "purchase"
+      ],
+      "keywords": [
+        "到貨驗收",
+        "商品短少",
+        "規格不符",
+        "商品損壞"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "item",
+        "quantity"
+      ],
+      "sample_questions": [
+        "採購到貨要檢查什麼？",
+        "收到的商品數量不對要找誰？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-PUR-013",
+      "policy_id": "POL-PUR-01",
+      "doc_name": "採購需求與供應商管理規章",
+      "articles": [
+        "第 13 條"
+      ],
+      "section_title": "交付延遲、瑕疵或規格不符",
+      "content": "課堂模擬規章。提供訂購資訊與差異情形，由採購部聯繫供應商或確認處理方式；申請人不得自行承諾退換、折讓或付款條件。",
+      "summary": "交付有問題時留存資料並通知採購，不自行承諾退換或折讓。",
+      "department_id": "dept-pur-1",
+      "request_types": [
+        "purchase"
+      ],
+      "keywords": [
+        "交貨延遲",
+        "瑕疵",
+        "退換貨",
+        "付款條件"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "item",
+        "needed_by",
+        "supplier"
+      ],
+      "sample_questions": [
+        "供應商延遲交貨要怎麼辦？",
+        "收到瑕疵品可以先答應折讓嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-PUR-014",
+      "policy_id": "POL-PUR-01",
+      "doc_name": "採購需求與供應商管理規章",
+      "articles": [
+        "第 14 條"
+      ],
+      "section_title": "軟體授權或服務採購要說明什麼",
+      "content": "課堂模擬規章。說明使用對象、數量、期間、功能需求及續約情形；涉及帳號權限、個人資料或合約條款時，另洽資訊部、法務部或相關權責窗口確認。",
+      "summary": "軟體或服務採購需描述使用範圍、期間與續約，必要時會簽相關部門。",
+      "department_id": "dept-pur-1",
+      "request_types": [
+        "purchase"
+      ],
+      "keywords": [
+        "軟體授權",
+        "服務續約",
+        "使用期間",
+        "合約審閱"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "item",
+        "quantity",
+        "purpose",
+        "needed_by",
+        "supplier"
+      ],
+      "sample_questions": [
+        "採購軟體要提供哪些需求？",
+        "服務續約需要找法務或資訊部嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-PUR-015",
+      "policy_id": "POL-PUR-01",
+      "doc_name": "採購需求與供應商管理規章",
+      "articles": [
+        "第 15 條"
+      ],
+      "section_title": "急件採購是否可以跳過審核",
+      "content": "課堂模擬規章。申請中說明原因、最晚需要日期及延誤影響；急件仍須採購審核，不得先行下單或省略核准，系統不會自動核准急件。",
+      "summary": "急件採購仍要審核，說明期限與影響，不可先行下單。",
+      "department_id": "dept-pur-1",
+      "request_types": [
+        "purchase"
+      ],
+      "keywords": [
+        "急件採購",
+        "緊急購買",
+        "跳過審核",
+        "需要日期"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "needed_by",
+        "purpose"
+      ],
+      "sample_questions": [
+        "急著要的物品可以先買再補單嗎？",
+        "急件採購要怎麼說明？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-LEGAL-001",
+      "policy_id": "POL-LEGAL-01",
+      "doc_name": "合約審閱與法務諮詢規章",
+      "articles": [
+        "第 1 條"
+      ],
+      "section_title": "法務規章涵蓋哪些事項",
+      "content": "課堂模擬規章。涵蓋合約審閱、用印、保密協議、智慧財產權、法規遵循諮詢及爭議通報等模擬作業。",
+      "summary": "法務規章涵蓋合約、用印、NDA、智慧財產權、法遵及爭議。",
+      "department_id": "dept-legal-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "法務規章",
+        "合約審閱",
+        "NDA",
+        "法規遵循"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "法務部處理哪些事項？",
+        "合約問題應該找誰？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-LEGAL-002",
+      "policy_id": "POL-LEGAL-01",
+      "doc_name": "合約審閱與法務諮詢規章",
+      "articles": [
+        "第 2 條"
+      ],
+      "section_title": "哪些問題可以提出法務需求",
+      "content": "課堂模擬規章。涉及公司交易、合作、對外承諾、智慧財產權或法律風險疑問可向法務部提出；人事、財務、資訊與採購的專業作業由各權責部門處理。",
+      "summary": "交易、合約、智財及法律風險可問法務；其他專業作業找權責部門。",
+      "department_id": "dept-legal-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "法務需求",
+        "合約問題",
+        "智財",
+        "部門分流"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "合約審閱要找哪個部門？",
+        "薪資或付款爭議應該找法務嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-LEGAL-003",
+      "policy_id": "POL-LEGAL-01",
+      "doc_name": "合約審閱與法務諮詢規章",
+      "articles": [
+        "第 3 條"
+      ],
+      "section_title": "服務台或知識庫能否提供法律結論",
+      "content": "課堂模擬規章。服務台與知識庫只協助整理問題及提出詢問，不提供個案法律結論，也不取代法務人員或外部律師；一般說明不是簽署許可。",
+      "summary": "知識庫不能代替法務審閱或提供個案法律結論。",
+      "department_id": "dept-legal-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "法律意見",
+        "法律結論",
+        "法務審閱",
+        "簽署許可"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "AI 的法律回答可以直接當作法律意見嗎？",
+        "服務台的說明代表合約可以簽了嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-LEGAL-004",
+      "policy_id": "POL-LEGAL-01",
+      "doc_name": "合約審閱與法務諮詢規章",
+      "articles": [
+        "第 4 條"
+      ],
+      "section_title": "提出法務需求要提供哪些背景",
+      "content": "課堂模擬規章。說明涉及部門、交易或文件目的、相對方角色、希望完成日期、目前進度及具體疑問；依核准方式提供可辨識版本與必要附件。",
+      "summary": "法務需求提供目的、相對方、日期、進度、疑問及相關文件。",
+      "department_id": "dept-legal-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "法務需求資料",
+        "相對方",
+        "合約背景",
+        "審閱期限"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "送合約審閱要附什麼背景？",
+        "法務需求要說明預計完成日期嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-LEGAL-005",
+      "policy_id": "POL-LEGAL-01",
+      "doc_name": "合約審閱與法務諮詢規章",
+      "articles": [
+        "第 5 條"
+      ],
+      "section_title": "合約應在何時送法務審閱",
+      "content": "課堂模擬規章。對外簽署、承諾或接受條款前，預留時間請法務審閱；已簽署或承諾的文件仍須如實說明，不得回填日期或隱瞞。",
+      "summary": "在簽署或承諾前送審；已簽署的狀況也要如實告知。",
+      "department_id": "dept-legal-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "合約簽署前",
+        "合約審閱時機",
+        "已簽署合約",
+        "對外承諾"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "合約簽完還能送法務看嗎？",
+        "什麼時候要送合約審閱？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-LEGAL-006",
+      "policy_id": "POL-LEGAL-01",
+      "doc_name": "合約審閱與法務諮詢規章",
+      "articles": [
+        "第 6 條"
+      ],
+      "section_title": "送審文件有多個版本如何處理",
+      "content": "課堂模擬規章。提供可辨識的完整文件，標明最新版本及相對方新增或修改的內容；多個版本時說明差異，避免只交不完整節錄。",
+      "summary": "標明最新版本與條文差異，提供完整文件供審閱。",
+      "department_id": "dept-legal-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "合約版本",
+        "條文差異",
+        "最新版本",
+        "文件節錄"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "有好幾個合約版本要怎麼送？",
+        "只截取有疑問的條文可以嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-LEGAL-007",
+      "policy_id": "POL-LEGAL-01",
+      "doc_name": "合約審閱與法務諮詢規章",
+      "articles": [
+        "第 7 條"
+      ],
+      "section_title": "如何提出合約條款修改問題",
+      "content": "課堂模擬規章。指出疑問條款、商業背景、希望結果及可接受替代方式；業務權責人確認商務條件，法務建議不等於交易核准。",
+      "summary": "說明條款、背景與希望結果；法務修訂建議不等於交易核准。",
+      "department_id": "dept-legal-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "合約修改",
+        "條款風險",
+        "替代條款",
+        "交易核准"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "想改合約條款要提供什麼？",
+        "法務改了條款就代表交易核准嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-LEGAL-008",
+      "policy_id": "POL-LEGAL-01",
+      "doc_name": "合約審閱與法務諮詢規章",
+      "articles": [
+        "第 8 條"
+      ],
+      "section_title": "法務審閱後是否可以直接用印",
+      "content": "課堂模擬規章。法務審閱完成不代表取得用印或簽署權限；仍需依模擬流程確認適當核准人與用印程序。",
+      "summary": "法務審閱不等於取得簽署或用印授權。",
+      "department_id": "dept-legal-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "用印",
+        "簽署授權",
+        "合約核准",
+        "法務審閱完成"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "法務看過合約就可以蓋章嗎？",
+        "誰有權代表公司簽約？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-LEGAL-009",
+      "policy_id": "POL-LEGAL-01",
+      "doc_name": "合約審閱與法務諮詢規章",
+      "articles": [
+        "第 9 條"
+      ],
+      "section_title": "保密協議需求如何整理",
+      "content": "課堂模擬規章。說明合作目的、資訊提供或接收角色及預計交流內容；只提供審閱所需資訊，保護方式未確認前勿在一般需求中貼入機密內容。",
+      "summary": "NDA 需求說明合作目的與資訊角色，不要在一般需求貼機密。",
+      "department_id": "dept-legal-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "NDA",
+        "保密協議",
+        "機密資料",
+        "合作目的"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "要簽 NDA 需要提供什麼？",
+        "可以把機密資料直接貼在需求說明裡嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-LEGAL-010",
+      "policy_id": "POL-LEGAL-01",
+      "doc_name": "合約審閱與法務諮詢規章",
+      "articles": [
+        "第 10 條"
+      ],
+      "section_title": "智慧財產權或第三方授權問題",
+      "content": "課堂模擬規章。說明作品或素材來源、預定用途、使用範圍及權利疑問；知識庫不判定權利歸屬，由法務部依資料審閱。",
+      "summary": "智財需求說明來源、用途與使用範圍，權利歸屬由法務確認。",
+      "department_id": "dept-legal-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "智慧財產權",
+        "著作權",
+        "軟體授權",
+        "素材使用"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "外部圖片可以用在公司簡報嗎？",
+        "軟體授權或著作權問題要提供什麼？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-LEGAL-011",
+      "policy_id": "POL-LEGAL-01",
+      "doc_name": "合約審閱與法務諮詢規章",
+      "articles": [
+        "第 11 條"
+      ],
+      "section_title": "法規遵循諮詢應提供哪些情況",
+      "content": "課堂模擬規章。說明業務活動、涉及地區、作業流程與具體疑問；未查證的法規名稱、條次或網路說法不得當成已確認的法律依據。",
+      "summary": "法遵諮詢描述活動、地區與流程，引用法規先查證。",
+      "department_id": "dept-legal-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "法規遵循",
+        "法遵諮詢",
+        "法規條文",
+        "法規查證"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "想問法規要提供哪些背景？",
+        "網路文章說的法條可以直接引用嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-LEGAL-012",
+      "policy_id": "POL-LEGAL-01",
+      "doc_name": "合約審閱與法務諮詢規章",
+      "articles": [
+        "第 12 條"
+      ],
+      "section_title": "收到訴訟或正式法律文件怎麼辦",
+      "content": "課堂模擬規章。收到訴訟、主管機關、公證、存證或其他正式文件，或發生重大爭議時，儘速通知法務並保留原件與收受日期；不可自行承認責任、承諾和解或忽略文件期限。",
+      "summary": "正式法律文件或重大爭議應儘速通知法務並保留原件及日期。",
+      "department_id": "dept-legal-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "訴訟文件",
+        "存證信函",
+        "主管機關公文",
+        "法律爭議"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "收到存證信函要怎麼辦？",
+        "主管機關來函可以先不處理嗎？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-LEGAL-013",
+      "policy_id": "POL-LEGAL-01",
+      "doc_name": "合約審閱與法務諮詢規章",
+      "articles": [
+        "第 13 條"
+      ],
+      "section_title": "法務需求中如何保護機密資料",
+      "content": "課堂模擬規章。法務資料限於處理目的使用；一般需求避免公開個資、商業機密、憑證或無關文件，完整文件依核准的安全方式傳送。",
+      "summary": "一般需求不要貼機密文件或憑證，完整文件依核准安全方式提供。",
+      "department_id": "dept-legal-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "法務機密",
+        "合約保密",
+        "個資",
+        "安全傳送"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "合約附件可以直接貼在一般需求嗎？",
+        "如何安全提供機密合約？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-LEGAL-014",
+      "policy_id": "POL-LEGAL-01",
+      "doc_name": "合約審閱與法務諮詢規章",
+      "articles": [
+        "第 14 條"
+      ],
+      "section_title": "法務需求時程如何說明",
+      "content": "課堂模擬規章。有外部期限、會議或預定簽署日，提供日期及延誤影響；法務依風險與資料完整度安排處理，提出需求不代表承諾完成期限。",
+      "summary": "說明外部期限及延誤影響；送出需求不代表完成時限承諾。",
+      "department_id": "dept-legal-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "法務處理時間",
+        "合約急件",
+        "簽署期限",
+        "外部期限"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "法務審約需要多久？",
+        "有簽署期限應該怎麼註明？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
+      "source_url": null,
+      "data_status": "SIMULATED"
+    },
+    {
+      "id": "KB-LEGAL-015",
+      "policy_id": "POL-LEGAL-01",
+      "doc_name": "合約審閱與法務諮詢規章",
+      "articles": [
+        "第 15 條"
+      ],
+      "section_title": "法務審閱後文件變更或定稿",
+      "content": "課堂模擬規章。確認採用版本及意見是否納入；對方再修改、交易條件改變或重新議定時，重新提供最新版本。最終簽署文件依權責方式保存。",
+      "summary": "文件再次修改或條件改變時重新送審，確認最終簽署版本。",
+      "department_id": "dept-legal-1",
+      "request_types": [
+        "general"
+      ],
+      "keywords": [
+        "合約定稿",
+        "再次修改",
+        "最終版本",
+        "簽署文件保存"
+      ],
+      "enforcement": "INFO",
+      "related_fields": [
+        "description"
+      ],
+      "sample_questions": [
+        "對方改過合約後還要再送審嗎？",
+        "最終簽署版要怎麼保存？"
+      ],
+      "version": "1.0",
+      "updated_at": "2026-11-29",
       "source_url": null,
       "data_status": "SIMULATED"
     }
