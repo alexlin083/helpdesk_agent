@@ -32,7 +32,8 @@ function entryOf(overrides = {}) {
 
 test('規章知識庫：正式檔案可以載入；每筆的需求類型與部門都是現有的 id；格式錯誤時指出位置', () => {
   const base = getKnowledgeBase();
-  assert.equal(base.entries.length, 8, '7 筆範例加上第 11 條（3e 收錄，待組員確認）');
+  const departments = new Set(base.entries.map(/** 取部門 @param {{department_id: string}} entry 規章 @returns {string} 部門 id */ (entry) => entry.department_id));
+  assert.deepEqual([...departments].sort(), ['dept-fin-1', 'dept-ga-1', 'dept-hr-1', 'dept-it-1', 'dept-legal-1', 'dept-pur-1'], '六個部門都有規章資料；筆數依主題調整，不寫死');
   const typeIds = getRequestTypes().ids();
   for (const entry of base.entries) {
     for (const id of entry.request_types) assert.ok(typeIds.includes(id), `${entry.id} 的需求類型 ${id}`);
@@ -46,7 +47,9 @@ test('規章知識庫：正式檔案可以載入；每筆的需求類型與部�
   assert.throws(() => createKnowledgeBase({ raw: { entries: [entryOf({ content: '規'.repeat(601) })] } }), /entries\[0\]\.content：最多 600 字/);
   assert.throws(() => createKnowledgeBase({ raw: { entries: [entryOf({ summary: '摘'.repeat(121) })] } }), /entries\[0\]\.summary：最多 120 字/);
   assert.equal(createKnowledgeBase({ raw: { entries: [entryOf({ content: '規'.repeat(600), summary: '摘'.repeat(120) })] } }).entries.length, 1, '剛好上限可以');
-  assert.match(base.entries.find(/** 找設備申請 @param {{id: string}} entry 規章 @returns {boolean} 是時 true */ (entry) => entry.id === 'KB-GA-001').content, /由採購部處理（系統尚未檢查）/, '規章標【待實作】的條文照其他筆加註');
+  const planned = base.entries.filter(/** 待實作的規則 @param {{enforcement: string}} entry 規章 @returns {boolean} 是時 true */ (entry) => entry.enforcement === 'PLANNED');
+  assert.ok(planned.some(/** 找轉採購 @param {{id: string}} entry 規章 @returns {boolean} 是時 true */ (entry) => entry.id === 'KB-GA-001'), '大量或高單價轉採購仍是待實作');
+  for (const entry of planned) assert.match(entry.content, /系統(尚未檢查|不會|不檢查)/, `${entry.id}：待實作的規則要寫明系統沒有檢查`);
   const notice = base.entries.find(/** 找第 11 條 @param {{id: string}} entry 規章 @returns {boolean} 是時 true */ (entry) => entry.id === 'KB-HR-004');
   const leave = getRequestTypes().find('leave');
   assert.ok([leave.ai.description, leave.ai.greeting].every(/** 寫成建議 @param {string} text 文字 @returns {boolean} 是時 true */ (text) => /建議至少提早 1 個工作天/.test(text) && !/工作日前提出/.test(text)), 'AI 說明與招呼語也寫成建議');
@@ -58,9 +61,11 @@ test('規章知識庫：正式檔案可以載入；每筆的需求類型與部�
 test('規章查詢：只看目前的需求類型，依關鍵字與相鄰兩字計分，最多 3 筆並附來源；不相關的問題回空陣列與「照實說沒有找到」', () => {
   const base = getKnowledgeBase();
   const ids = (query, typeId) => base.search(query, typeId).entries.map(/** 取 id @param {{id: string}} entry 規章 @returns {string} id */ (entry) => entry.id);
-  assert.deepEqual(ids('我到職一年半，特休有幾天？', 'leave'), ['KB-HR-001']);
-  assert.deepEqual(ids('代理人可以找別的部門的人嗎', 'leave'), ['KB-HR-002']);
-  assert.deepEqual(ids('VPN 可以用個人電腦嗎', 'vpn'), ['KB-IT-001']);
+  // 知識庫會隨規章擴充，這裡只鎖定最相關的第一筆，以及最多 3 筆
+  assert.equal(ids('我到職一年半，特休有幾天？', 'leave')[0], 'KB-HR-001');
+  assert.equal(ids('代理人可以找別的部門的人嗎', 'leave')[0], 'KB-HR-009');
+  assert.equal(ids('VPN 可以用個人電腦嗎', 'vpn')[0], 'KB-IT-004');
+  assert.ok(ids('我到職一年半，特休有幾天？', 'leave').length <= 3, '正式資料也最多 3 筆');
   assert.equal(ids('事假要提前多久申請', 'leave')[0], 'KB-HR-004', '提早提出的建議查得到依據');
   assert.deepEqual(ids('特休', 'vpn'), [], '不同需求類型的規章不列');
   const none = base.search('今天午餐吃什麼', 'leave');
@@ -71,7 +76,7 @@ test('規章查詢：只看目前的需求類型，依關鍵字與相鄰兩字�
   assert.deepEqual(Object.keys(found.entries[0]), ['id', 'doc_name', 'articles', 'section_title', 'content', 'enforcement', 'data_status'], '只給 AI 需要的欄位');
   assert.match(found.note, /附上 doc_name 與 articles/);
   assert.match(found.note, /只引用跟使用者這次情況有關的條文/, '不要把查到的條文全部列出來');
-  assert.deepEqual(ids('打卡補登每個月可以補幾次', 'attendance'), ['KB-HR-003'], '請假以外的類型也查得到自己的規章');
+  assert.equal(ids('打卡補登每個月可以補幾次', 'attendance')[0], 'KB-HR-003', '請假以外的類型也查得到自己的規章');
   assert.equal(ids('設備冒煙怎麼辦', 'repair')[0], 'KB-GA-002', '報修查得到安全處理的規章');
   const many = Array.from({ length: 5 }, /** 五筆同主題 @param {unknown} _ 未用 @param {number} index 位置 @returns {object} 資料 */ (_, index) => entryOf({ id: `KB-T-00${index}`, keywords: ['報銷'] }));
   assert.equal(searchEntries(many, '報銷', 'general').entries.length, 3, '最多 3 筆');
@@ -84,12 +89,53 @@ test('policy_lookup 工具：預設查目前的需求類型，可以指定其他
   const tool = types.toolsFor(leave).find(/** 找工具 @param {{id: string}} item 工具 @returns {boolean} 是時 true */ (item) => item.id === 'policy_lookup');
   assert.equal(tool.access, 'all');
   const own = await executeTool(tool, { query: '特休有幾天' }, { user: { username: 'racky.huang' }, type: leave });
-  assert.deepEqual(own.result.entries.map(/** 取 id @param {{id: string}} entry 規章 @returns {string} id */ (entry) => entry.id), ['KB-HR-001']);
+  assert.equal(own.result.entries[0].id, 'KB-HR-001');
+  assert.ok(own.result.entries.every(/** 只有請假的規章 @param {{id: string}} entry 規章 @returns {boolean} 是時 true */ (entry) => entry.id.startsWith('KB-HR-')), '預設只查目前的需求類型');
   const other = await executeTool(tool, { query: 'VPN 個人電腦', type_id: 'vpn' }, { user: { username: 'racky.huang' }, type: leave });
-  assert.deepEqual(other.result.entries.map(/** 取 id @param {{id: string}} entry 規章 @returns {string} id */ (entry) => entry.id), ['KB-IT-001']);
+  assert.equal(other.result.entries[0].id, 'KB-IT-004');
+  assert.ok(other.result.entries.every(/** 只有 VPN 的規章 @param {{id: string}} entry 規章 @returns {boolean} 是時 true */ (entry) => entry.id.startsWith('KB-IT-')), '指定類型時查該類型的規章');
   const broken = { /** 讀不到 @returns {never} 一律拋出 */ search() { throw new Error('x'); } };
   assert.match((await executeTool(tool, { query: '特休' }, { user: { username: 'racky.huang' }, type: leave, knowledge: broken })).error, /規章資料暫時無法使用/);
   assert.match((await executeTool(tool, {}, { user: { username: 'racky.huang' }, type: leave })).error, /缺少參數 query/);
+});
+
+test('填寫回合前預先查規章：用這次的訊息查目前類型交給 AI（policies），方案可以把它當依據；查不到時為 null，依據不採信', async () => {
+  const clock = /** 固定在台北 2026-11-01（週日）上午 @returns {number} epoch 毫秒 */ () => Date.UTC(2026, 10, 1, 2, 0);
+  const config = { ...env, aiApiKey: 'test-key-not-real' };
+  const seen = [];
+  const assistant = {
+    /** 不應被呼叫 @returns {never} @throws {Error} 意外呼叫 */
+    classify() { throw new Error('must not classify'); },
+    /** 記下交給 AI 的規章，回一個以規章為依據的方案 @param {object} request 參數 @returns {Promise<object>} 結果 */
+    async fill(request) {
+      seen.push(request.context.policies);
+      return { intent: '特休', typeId: 'leave', departmentId: 'dept-hr-1', confidence: 90, handlerId: null, reply: '好', model: 'test-model', updates: [], toolsUsed: [], toolsSucceeded: [], suggestions: [],
+        proposals: [{ title: '依規章', summary: '說明', reasons: [], updates: [], basis: ['policy_lookup', 'my_leave_balance'] }] };
+    },
+  };
+  const types = getRequestTypes();
+  const department = departmentService.findDepartment('dept-hr-1');
+  const user = { username: 'emily.wu', userID: 'user-emily.wu', role: 'USER', department: { id: department.id, name: department.name } };
+  /**
+   * 用指定的知識庫跑一次填寫回合
+   * @param {string} message 這次的訊息
+   * @param {object} [knowledge] 規章知識庫；省略時用正式知識庫
+   * @returns {Promise<object>} 回應本文
+   */
+  const runWith = (message, knowledge) => createDraftEngine({ types, departments: departmentService, accounts: accountService, store: dataStore, usage: createUsageService({ store: createMemoryLimitStore(), config, clock }), assistant, config, clock, knowledge })
+    .run(user, parseDraftRequest({ subject: '想請假', message, state: { type_id: 'leave', department_id: 'dept-hr-1', fields: {}, locked: [] } }, { types, departments: departmentService }));
+  const found = await runWith('我到職一年半，特休有幾天？');
+  assert.equal(seen[0].entries[0].id, 'KB-HR-001', '用這次的訊息查目前類型的規章');
+  assert.match(seen[0].note, /附上 doc_name 與 articles/);
+  assert.deepEqual(found.tools_used, [], '預先查詢不算 AI 的工具呼叫');
+  assert.deepEqual(found.proposals[0].basis, ['policy_lookup'], '預先查到的規章可以當方案依據；沒有呼叫的工具不採信');
+  const none = await runWith('今天午餐吃什麼');
+  assert.equal(seen[1], null, '查不到時交給 AI 的是 null');
+  assert.deepEqual(none.proposals[0].basis, [], '沒有規章時依據不採信');
+  const broken = { /** 讀不到 @returns {never} 一律拋出 */ search() { throw new Error('x'); } };
+  const failed = await runWith('特休有幾天', broken);
+  assert.equal(seen[2], null, '知識庫讀不到時照常呼叫 AI');
+  assert.equal(failed.ai_available, true);
 });
 
 test('每回合工具上限：目錄共用預設 3（省略時也是 3）；請假在定義檔設 5，其他類型照目錄；不是 1～5 的整數時啟動失敗', () => {

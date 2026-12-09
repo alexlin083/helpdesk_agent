@@ -1,4 +1,5 @@
 import { HttpError } from '../../middleware/errorHandler.js';
+import { getKnowledgeBase } from '../knowledge/knowledgeBase.js';
 import { DEFAULT_TIMEZONE_OFFSET, localToday } from '../../utils/dates.js';
 import { logger } from '../../utils/logger.js';
 import { removeFullStops } from '../../utils/punctuation.js';
@@ -49,7 +50,7 @@ export function proposalInputs({ type, input, locked, proposals }) {
  * @param {object} context 參數
  * @param {object} context.type 需求類型
  * @param {boolean} context.hasDepartment 是否已決定處理部門
- * @param {string[]} context.toolsSucceeded 本回合成功回傳的工具 id（回錯誤的呼叫不算）
+ * @param {string[]} context.toolsSucceeded 本回合成功回傳的工具 id（回錯誤的呼叫不算；後端預先查到規章並交給 AI 時，也含規章查詢工具的 id）
  * @param {Map<string, string>} [context.labels] 工具 id 對應的顯示名稱（目錄 tools[].label，沒有時用 id）
  * @returns {object} 方案 { id, title, summary, reasons, basis, updates, valid, problems }
  */
@@ -121,6 +122,7 @@ const CLASSIFY_TASK = [
 const FILL_TASK = [
   '輸入是 JSON：today、user、subject、message（使用者這次的訊息）、history（之前的對話）；request_type 是目前需求類型的完整定義（欄位、必填、選項、規則、rules_data）；',
   'other_types 是其他可用的需求類型；departments 是部門 id 與名稱；state 是畫面右側目前的內容（type_id、department_id、handler_id、fields、locked）；handler_options 是目前處理部門可指定的處理人；tool_results 是本回合工具回傳的資料。',
+  'policies 是後端依這次的訊息先查好的目前類型相關規章（格式同 policy_lookup 的結果，沒有查到時為 null）：先用它回答與提醒，引用時附上 doc_name 與 articles，只引用跟這次情況有關的條文；不夠用或跟其他需求類型有關時，再用 policy_lookup 查；方案用到其中的規章時，basis 可以列 policy_lookup。',
   '工作：1. intent 寫成這張需求單的主題：一句話、30 字以內，寫出要辦的事與關鍵日期或對象（例如「12/1 筆電螢幕故障報修」），不要用「使用者想」開頭，也不要照抄使用者的原話；2. type_id 維持 state.type_id，只有使用者明確要改成 other_types 中的其他需求時才更換；',
   '3. request_type.department 有值時 department_id 必須是它，否則依部門職責判斷並給 confidence_score（0～100 的整數）；',
   '4. updates 只填使用者明確提供、或可由工具結果確定的欄位：key 必須是 request_type.fields 的 key，value 一律是字串，locked 中的欄位不得輸出；',
@@ -142,6 +144,25 @@ const FILL_TASK = [
  */
 function instructionsOf(types, task) {
   return [...types.catalog.assistant.instructions, task].join('\n');
+}
+
+/**
+ * 安全地使用規章知識庫：知識庫讀不到、格式錯誤或查詢失敗時記錄警告並回傳備用值，不讓自動生成失敗
+ * （規章只是給 AI 的參考資料，AI 仍可用 policy_lookup 工具自己查，工具失敗時另有錯誤回應）。
+ * @template T
+ * @param {string} stage 使用的階段（目前只有 fill），只寫進日誌。
+ * @param {() => T} read 實際讀取知識庫的函式。
+ * @param {T} fallback 失敗時的備用值。
+ * @returns {T} 讀取結果或備用值。
+ * @sideeffect 失敗時寫一筆 warn 日誌（只記錄階段與錯誤代碼，不記錄主題或訊息）。
+ */
+function readPolicies(stage, read, fallback) {
+  try {
+    return read();
+  } catch (error) {
+    logger('warn', 'ticket.draft.policy_unavailable', { stage, code: typeof error?.code === 'string' ? error.code : null });
+    return fallback;
+  }
 }
 
 /**
@@ -323,9 +344,16 @@ function aiErrorOf(error) {
  * @param {Function} options.clock 時間來源。
  * @param {{call: Function}} [options.calendar] 行事曆服務（行事曆工具用，見 connectors/calendarMcp.js）；沒有提供時行事曆工具回 { error }
  * @param {{statusOf: Function}} [options.connectors] 連接服務（回應的 connections 用，見 connectors/connectionService.js 的 statusOf）；沒有提供時一律 UNAVAILABLE
+ * @param {{search: Function}} [options.knowledge] 規章知識庫（填寫前預先查詢用）；省略時用正式知識庫（getKnowledgeBase），讀不到時略過，不讓請求失敗
  * @returns {{run: Function}} 引擎。
  */
-export function createDraftEngine({ types, departments, accounts, store, usage, assistant, config, clock, calendar, connectors }) {
+export function createDraftEngine({ types, departments, accounts, store, usage, assistant, config, clock, calendar, connectors, knowledge }) {
+  /**
+   * 取得規章知識庫：有注入時用注入的，否則用正式知識庫（第一次讀檔後快取）。
+   * @returns {{search: Function}} 知識庫。
+   * @throws {Error} 正式知識庫讀不到或格式錯誤（呼叫端以 readPolicies 接住）。
+   */
+  const knowledgeBase = () => knowledge ?? getKnowledgeBase();
   /**
    * 預扣自動生成額度後呼叫 AI，無論成功失敗都釋放租約；AI 相關失敗轉成 aiError，不讓請求失敗。
    * @param {object} user 憑證身分。
@@ -379,8 +407,27 @@ export function createDraftEngine({ types, departments, accounts, store, usage, 
       return assistant.classify(classificationRequest({ types, departments, user, subject, today: todayOf(activeType) }));
     }
 
+    // 填寫回合前由後端先查好的規章（AI 不必花一次工具呼叫）；policyToolId 是目前類型開放的規章查詢工具 id，沒有開放時不預先查詢
+    const policyToolId = types.toolsFor(activeType).find(/** 規章查詢工具 @param {{capability: string}} tool 工具 @returns {boolean} 是時 true */ (tool) => tool.capability === 'policy_lookup')?.id ?? null;
+    let prefetchedPolicies; // undefined 表示還沒查過；null 表示查過但沒有結果
+
     /**
-     * 之後各回合：交給 AI 目前類型的完整定義與 state，讓它依需要呼叫允許的工具（伺服器端執行並套用存取規則）。
+     * 填寫回合前預先查詢規章：類型有開放規章查詢工具時，用這次的訊息（沒有時用主題）查目前類型最相關的規章，
+     * 有查到才交給 AI（context.policies），查不到或知識庫讀不到時為 null，AI 仍可自己呼叫 policy_lookup。
+     * 結果記在 prefetchedPolicies，供方案依據（basis）與日誌使用；主要供應商失敗改由備援重跑時沿用同一份結果。
+     * @returns {{entries: object[], note: string}|null} 規章查詢結果（形狀同 policy_lookup）或 null。
+     */
+    function prefetchPolicies() {
+      if (!policyToolId) return null;
+      if (prefetchedPolicies !== undefined) return prefetchedPolicies;
+      const found = readPolicies('fill', /** 查目前類型的規章 @returns {object} 結果 */ () => knowledgeBase().search(message ?? subject, activeType.id), null);
+      prefetchedPolicies = found?.entries?.length ? found : null;
+      return prefetchedPolicies;
+    }
+
+    /**
+     * 之後各回合：交給 AI 目前類型的完整定義與 state，以及後端預先查好的相關規章（policies，見 prefetchPolicies），
+     * 讓它依需要呼叫允許的工具（伺服器端執行並套用存取規則）。
      * @returns {Promise<object>} 填寫結果。
      */
     async function fill() {
@@ -425,6 +472,7 @@ export function createDraftEngine({ types, departments, accounts, store, usage, 
           state: state ? { type_id: state.typeId, department_id: state.departmentId, handler_id: state.handlerId, fields: state.fields, locked: [...locked] } : null,
           handler_options: stateDepartment && activeType.handler ? accounts.handlersOf(stateDepartment).map(/** 取帳號。@param {{id: string}} entry 處理人。@returns {string} 帳號。 */ (entry) => entry.id)
             .filter(/** 依定義排除本人。@param {string} id 帳號。@returns {boolean} 保留時 true。 */ (id) => !activeType.handler.notSelf || id !== user.username) : [],
+          policies: prefetchPolicies(),
         },
       });
     }
@@ -540,8 +588,10 @@ export function createDraftEngine({ types, departments, accounts, store, usage, 
       return { id, name: current.name ?? id, status: current.status, tools };
     });
     logger('info', 'ticket.draft.evaluated', { typeId: type.id, departmentId: department?.id ?? null, firstCall, aiAttempted: wantsAI, aiUsed: Boolean(ai),
-      aiError: aiError?.code ?? null, aiUpdates, toolsUsed: ai?.toolsUsed ?? [], historyCount: history.length, lockedCount: locked.size,
+      aiError: aiError?.code ?? null, aiUpdates, toolsUsed: ai?.toolsUsed ?? [], policyCount: prefetchedPolicies?.entries.length ?? 0, historyCount: history.length, lockedCount: locked.size,
       missingCount: missing.length, invalidCount: invalid.length, complete });
+    // 方案依據：本回合成功的工具，加上後端預先查好且有交給 AI 的規章（視同規章查詢成功）
+    const toolsSucceeded = [...(ai?.toolsSucceeded ?? []), ...(ai && prefetchedPolicies && policyToolId ? [policyToolId] : [])];
     return {
       intent,
       type: types.draftView(type),
@@ -558,7 +608,7 @@ export function createDraftEngine({ types, departments, accounts, store, usage, 
       complete, rendered_content: complete ? preview : null, preview_content: preview,
       tools_used: ai?.toolsUsed ?? [],
       // 方案只是建議，不寫進 values；使用者選了方案，前端把方案的 updates 帶進欄位再送一次驗證
-      proposals: checked.map(/** 整理方案 @param {object} item 方案 @param {number} index 位置 @returns {object} 方案 */ (item, index) => proposalView(item, index, { type, hasDepartment: Boolean(department), toolsSucceeded: ai?.toolsSucceeded ?? [], labels: toolLabels })),
+      proposals: checked.map(/** 整理方案 @param {object} item 方案 @param {number} index 位置 @returns {object} 方案 */ (item, index) => proposalView(item, index, { type, hasDepartment: Boolean(department), toolsSucceeded, labels: toolLabels })),
       // 建議選項：點了要填的欄位有錯（格式、規則或檢查不通過）的選項不列；其他欄位還沒填不影響
       suggestions: suggestionViews(checkedChoices),
       connections,
