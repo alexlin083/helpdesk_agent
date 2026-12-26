@@ -30,6 +30,12 @@
 		reverse_proxy mydata-gateway:3100
 	}
 
+	# Redis 限流練習（獨立專案 redis_lab，部署在同一台主機）
+	redir /redis-lab /redis-lab/ 308
+	handle_path /redis-lab/* {
+		reverse_proxy redis-lab:3200
+	}
+
 	# 尚未部署的專案不回傳服務台頁面，也不共用根目錄 /api。
 	handle {
 		respond "Not found" 404
