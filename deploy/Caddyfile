@@ -20,6 +20,12 @@
 		}
 	}
 
+	# MyData 安全閘道（獨立專案 mydata_gateway，部署在同一台主機）
+	redir /mydata-gateway /mydata-gateway/ 308
+	handle_path /mydata-gateway/* {
+		reverse_proxy mydata-gateway:3100
+	}
+
 	# 尚未部署的專案不回傳服務台頁面，也不共用根目錄 /api。
 	handle {
 		respond "Not found" 404
