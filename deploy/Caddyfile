@@ -1,8 +1,12 @@
 {$SITE_ADDRESS:http://localhost} {
 	encode zstd gzip
 
-	# 主網域保留為多專案入口；目前首頁暫時導向服務台。
-	redir / /helpdesk/ 302
+	# 首頁（獨立專案 alex_lin_lab_home，部署在同一台主機）；只轉送首頁與它的資產，其他路徑不受影響。
+	@home path / /assets/*
+	handle @home {
+		reverse_proxy alex-lin-lab-home:8080
+	}
+
 	redir /helpdesk /helpdesk/ 308
 
 	# 只移除 /helpdesk；後端仍收到既有的 /api 路由與查詢參數。
